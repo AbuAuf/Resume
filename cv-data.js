@@ -1,11 +1,11 @@
 const CV_DATA = {
   // Page metadata & branding
   site: {
-    brand: "PORTFOLIO2",
+    brand: "PORTFOLIO",
     brandAccent: ".",
-    pageTitle: "Your Name | Product & Technology",
+    pageTitle: "Ahmad AbuAuf | Product & Technology",
     metaDescription: "Professional portfolio and interactive resume",
-    copyrightName: "Your Name",
+    copyrightName: "Ahmad AbuAuf",
     footerTagline: "Designed to communicate clarity, capability, and impact.",
   },
 
@@ -22,13 +22,13 @@ const CV_DATA = {
     ctaPrimary: { label: "Contact me ↗", href: "#contact" },
     cvDownload: {
       label: "Download CV ↓",
-      url: "", // Set to e.g. "./Your-Name-CV.pdf" when ready
+      url: "", // Set to e.g. "./Your-Name-CV.pdf" when ready <<<<< PENDING
       alertWhenEmpty:
         "Replace cvDownload.url in cv-data.js with your CV PDF file path.",
     },
     linkedin: {
       label: "LinkedIn ↗",
-      url: "https://www.linkedin.com/",
+      url: "https://www.linkedin.com/in/ahmadauf/",
     },
     editHint: "Replace the sample details and links with your own information.",
     profile: {
@@ -82,7 +82,7 @@ const CV_DATA = {
     items: [
       {
         logo: "EX",
-        company: "Expleo",
+        company: "Expleo Group",
         role: "Senior Test Automation Engineer",
         meta: "Cologne, Germany • Aug 2022 – Sep 2024",
         defaultOpen: true,
@@ -126,9 +126,9 @@ const CV_DATA = {
       },
       {
         logo: "+",
-        company: "Earlier Experience",
-        role: "[Add your job title]",
-        meta: "[Company] • [Dates] • [Location]",
+        company: "Expleo Group",
+        role: "Test Automation Engineer",
+        meta: "Cairo, Egypt • Dec 2018 – April 2020",
         defaultOpen: false,
         summary: "[Add a concise overview of your role and the value you delivered.]",
         bullets: [
