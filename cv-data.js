@@ -1,0 +1,305 @@
+const CV_DATA = {
+  // Page metadata & branding
+  site: {
+    brand: "PORTFOLIO",
+    brandAccent: ".",
+    pageTitle: "Your Name | Product & Technology",
+    metaDescription: "Professional portfolio and interactive resume",
+    copyrightName: "Your Name",
+    footerTagline: "Designed to communicate clarity, capability, and impact.",
+  },
+
+  // Hero section
+  hero: {
+    eyebrow: "PRODUCT • TECHNOLOGY • TRANSFORMATION",
+    headlineLines: [
+      "Building Products.",
+      "<em>Transforming</em>",
+      "Processes.",
+    ],
+    summary:
+      "I connect business needs with technology, turning complex challenges into practical products, automated processes, and measurable outcomes.",
+    ctaPrimary: { label: "Contact me ↗", href: "#contact" },
+    cvDownload: {
+      label: "Download CV ↓",
+      url: "", // Set to e.g. "./Your-Name-CV.pdf" when ready
+      alertWhenEmpty:
+        "Replace cvDownload.url in cv-data.js with your CV PDF file path.",
+    },
+    linkedin: {
+      label: "LinkedIn ↗",
+      url: "https://www.linkedin.com/",
+    },
+    editHint: "Replace the sample details and links with your own information.",
+    profile: {
+      imageUrl: "", // Optional: set a direct image path like "./profile.jpg"
+      placeholderTitle: "Add your profile photo",
+      placeholderSubtitle: "Recommended: portrait image",
+      uploadLabel: "Upload image",
+      badgeText: "OPEN TO OPPORTUNITIES",
+    },
+  },
+
+  // About section
+  about: {
+    eyebrow: "A LITTLE ABOUT ME",
+    heading: "Beyond the Job Title",
+    intro:
+      "A multidisciplinary technology professional working across product thinking, engineering execution, and business transformation.",
+    paragraphs: [
+      "I am a technology and product professional with experience across product development, test automation, RPA, and digital transformation in sectors including telecommunications, insurance, healthcare, and the public sector.",
+      "My approach combines structured problem-solving, stakeholder collaboration, and a practical understanding of technology. I enjoy translating business challenges into clear priorities, scalable solutions, and outcomes that make a difference.",
+    ],
+    editHint: "Tip: click the paragraphs to edit their text directly in your browser.",
+    pillars: [
+      {
+        title: "01 / Product & Project Management",
+        subtitle: "From requirements to outcomes.",
+        detail:
+          "Bringing structure to ambiguity: clarifying needs, prioritizing backlogs, aligning stakeholders, and guiding delivery.",
+      },
+      {
+        title: "02 / Automation & Engineering",
+        subtitle: "Building quality into delivery.",
+        detail:
+          "Designing reliable automation approaches, improving test coverage, and connecting engineering practices to delivery quality.",
+      },
+      {
+        title: "03 / Digital Transformation",
+        subtitle: "Making change practical.",
+        detail:
+          "Identifying opportunities to simplify operations through RPA, low-code platforms, emerging technologies, and process redesign.",
+      },
+    ],
+  },
+
+  // Experience timeline
+  experience: {
+    eyebrow: "CAREER JOURNEY",
+    heading: "Where I’ve Made an Impact",
+    intro:
+      "A selection of roles and contributions. Expand each entry to explore responsibilities and achievements.",
+    items: [
+      {
+        logo: "EX",
+        company: "Expleo",
+        role: "Senior Test Automation Engineer",
+        meta: "Cologne, Germany • Aug 2022 – Sep 2024",
+        defaultOpen: true,
+        summary:
+          "Supported quality engineering and automation initiatives across enterprise environments and multiple business domains.",
+        bullets: [
+          "Designed and maintained automated test solutions for web, desktop, SAP, and database applications.",
+          "Worked with cross-functional teams to improve test strategy, delivery confidence, and release quality.",
+          "Applied automation frameworks and tools including Selenium, Playwright, Cypress, UFT, Tosca, and JavaScript/Java.",
+          "Contributed to measurable improvements in testing efficiency and execution time.",
+        ],
+        tags: [
+          "Test Automation",
+          "Quality Engineering",
+          "Selenium",
+          "Playwright",
+          "Agile",
+        ],
+      },
+      {
+        logo: "VO",
+        company: "Vodafone Intelligent Solutions (VOIS)",
+        role: "Project Manager / RPA & Digital Solutions",
+        meta: "Cairo, Egypt • Apr 2020 – Jul 2022",
+        defaultOpen: false,
+        summary:
+          "Coordinated digital solution initiatives spanning automation, customer care, and emerging technology.",
+        bullets: [
+          "Supported delivery of UiPath RPA solutions for customer-care processes.",
+          "Worked on digital product concepts involving augmented reality and connected devices.",
+          "Collaborated on Power Apps and AI-enabled solutions, requirements, prioritization, and delivery.",
+          "Used agile practices and continuous-improvement methods to coordinate stakeholders and teams.",
+        ],
+        tags: [
+          "RPA",
+          "UiPath",
+          "Product Delivery",
+          "Power Platform",
+          "Scrum",
+        ],
+      },
+      {
+        logo: "+",
+        company: "Earlier Experience",
+        role: "[Add your job title]",
+        meta: "[Company] • [Dates] • [Location]",
+        defaultOpen: false,
+        summary: "[Add a concise overview of your role and the value you delivered.]",
+        bullets: [
+          "[Responsibility or achievement one]",
+          "[Responsibility or achievement two]",
+          "[Responsibility or achievement three]",
+        ],
+        tags: [],
+      },
+    ],
+  },
+
+  // Skills section
+  skills: {
+    eyebrow: "CAPABILITIES",
+    heading: "My Technical & Strategic Toolkit",
+    intro:
+      "Select a discipline to explore relevant skills. Adjust the labels and indicators to reflect your current strengths.",
+    editHint:
+      "Skill levels are illustrative. Edit the percentages in cv-data.js.",
+    categories: {
+      product: {
+        tabLabel: "Product Management",
+        title: "Product Management",
+        items: [
+          ["Product strategy", 75],
+          ["Roadmap & prioritization", 80],
+          ["Requirements & discovery", 82],
+          ["Stakeholder management", 85],
+        ],
+      },
+      project: {
+        tabLabel: "Project & Agile",
+        title: "Project Management & Agile",
+        items: [
+          ["Agile / Scrum", 82],
+          ["Delivery coordination", 82],
+          ["Risk & dependency management", 72],
+          ["Cross-functional collaboration", 88],
+        ],
+      },
+      test: {
+        tabLabel: "Test Automation",
+        title: "Test Automation",
+        items: [
+          ["Selenium / Playwright", 90],
+          ["Cypress / UFT / Tosca", 82],
+          ["Framework design", 85],
+          ["Test strategy", 80],
+        ],
+      },
+      rpa: {
+        tabLabel: "RPA & Automation",
+        title: "RPA & Intelligent Automation",
+        items: [
+          ["UiPath", 82],
+          ["Process analysis", 80],
+          ["Power Platform", 72],
+          ["Automation opportunity assessment", 78],
+        ],
+      },
+      code: {
+        tabLabel: "Programming",
+        title: "Programming & Development",
+        items: [
+          ["Java", 75],
+          ["JavaScript", 75],
+          ["Python", 65],
+          ["SQL / APIs / Git", 72],
+        ],
+      },
+      digital: {
+        tabLabel: "Digital Transformation",
+        title: "Digital Transformation",
+        items: [
+          ["Process improvement", 82],
+          ["Business analysis", 82],
+          ["AI-enabled solutions", 65],
+          ["Change & adoption", 72],
+        ],
+      },
+    },
+  },
+
+  // Projects section
+  projects: {
+    eyebrow: "SELECTED WORK",
+    heading: "Ideas Turned Into Solutions",
+    intro:
+      "Showcase selected projects, the challenge behind each one, and the impact of the solution.",
+    items: [
+      {
+        category: "AUTOMATION",
+        title: "Customer Care RPA",
+        summary:
+          "Automating repetitive service workflows to improve operational efficiency.",
+        details:
+          "Challenge: [Describe the business problem]. Solution: [Explain your approach, tools, and role]. Impact: [Add verified metrics or outcomes].",
+        imageUrl: "",
+      },
+      {
+        category: "DIGITAL PRODUCT",
+        title: "AR / Connected Experience",
+        summary:
+          "Exploring augmented-reality experiences and connected-device use cases.",
+        details:
+          "Challenge: [Describe the user need]. Solution: [Explain the concept, technology, and your contribution]. Impact: [Add adoption, engagement, or delivery results].",
+        imageUrl: "",
+      },
+      {
+        category: "QUALITY ENGINEERING",
+        title: "Enterprise Test Automation",
+        summary:
+          "Building reusable automation approaches for complex enterprise applications.",
+        details:
+          "Challenge: [Describe the testing bottleneck]. Solution: [Explain framework, tools, and your role]. Impact: [Add verified time, coverage, or productivity improvements].",
+        imageUrl: "",
+      },
+    ],
+  },
+
+  // Education section
+  education: {
+    eyebrow: "FOUNDATION & GROWTH",
+    heading: "Education & Development",
+    intro:
+      "Academic foundations and ongoing learning that support a broader technology and business perspective.",
+    items: [
+      {
+        title: "MBA — In Progress",
+        subtitle: "[Business school] • [Expected completion]",
+      },
+      {
+        title: "Bachelor’s Degree — Telecommunications Engineering",
+        subtitle: "[University] • [Graduation year]",
+      },
+      {
+        title: "Professional Certifications",
+        subtitle: "[Add relevant certifications, providers, and dates]",
+      },
+      {
+        title: "Continuous Learning",
+        subtitle:
+          "[Add courses in product management, AI, automation, or leadership]",
+      },
+    ],
+  },
+
+  // Contact section
+  contact: {
+    eyebrow: "LET’S CONNECT",
+    heading: "Have a challenge in mind?",
+    intro:
+      "I’m interested in opportunities where technology, people, and business outcomes come together.",
+    pitch:
+      "Whether you’re building a product, improving a process, or exploring automation, I’d be glad to connect and exchange ideas.",
+    primaryCta: {
+      label: "Email me ↗",
+      email: "your.email@example.com",
+    },
+    secondaryCta: {
+      label: "Connect on LinkedIn",
+      url: "https://www.linkedin.com/",
+    },
+    cardEyebrow: "CONTACT DETAILS",
+    links: [
+      { label: "your.email@example.com", href: "mailto:your.email@example.com" },
+      { label: "linkedin.com/in/your-profile", href: "https://www.linkedin.com/" },
+      { label: "github.com/your-username", href: "https://github.com/" },
+      { label: "[City, Country]", href: null },
+    ],
+    editHint: "Replace sample links and contact details before publishing.",
+  },
+};
