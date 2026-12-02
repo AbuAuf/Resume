@@ -1,7 +1,7 @@
 const CV_DATA = {
   // Page metadata & branding
   site: {
-    brand: "PORTFOLIO",
+    brand: "PORTFOLIO2",
     brandAccent: ".",
     pageTitle: "Your Name | Product & Technology",
     metaDescription: "Professional portfolio and interactive resume",
