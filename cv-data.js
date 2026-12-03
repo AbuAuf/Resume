@@ -325,11 +325,11 @@ const CV_DATA = {
     "pitch": "Whether you’re building a product, improving a process, or exploring automation, I’d be glad to connect and exchange ideas.",
     "primaryCta": {
       "label": "Email me ↗",
-      "email": "your.email@example.com"
+      "email": "ahmad.abuauf@gmail.com"
     },
     "secondaryCta": {
       "label": "Connect on LinkedIn",
-      "url": "https://www.linkedin.com/"
+      "url": "https://www.linkedin.com/in/ahmadauf/"
     },
     "cardEyebrow": "CONTACT DETAILS",
     "links": [
