@@ -30,7 +30,7 @@ const CV_DATA = {
     },
     "editHint": "Replace the sample details and links with your own information.",
     "profile": {
-      "imageUrl": "/profile.jpeg",
+      "imageUrl": "/resume/profile.jpg",
       "placeholderTitle": "Add your profile photo",
       "placeholderSubtitle": "Recommended: portrait image",
       "uploadLabel": "Upload image",
@@ -302,15 +302,19 @@ const CV_DATA = {
     "items": [
       {
         "title": "MBA — In Progress",
-        "subtitle": "Arab Academy for Management, Banking and Financial Studies • March 2028"
+        "subtitle": "[Business school] • [Expected completion]"
       },
       {
-        "title": "Diplome in Psychological Counseling and Disorders",
-        "subtitle": "Ain Shams University • 2026 "
+        "title": "Bachelor’s Degree — Telecommunications Engineering",
+        "subtitle": "[University] • [Graduation year]"
       },
       {
-        "title": "Degree or CertifiBachelor’s Degree — Telecommunications Engineering",
-        "subtitle": "Shorouk Academy • 2018"
+        "title": "Professional Certifications",
+        "subtitle": "[Add relevant certifications, providers, and dates]"
+      },
+      {
+        "title": "Continuous Learning",
+        "subtitle": "[Add courses in product management, AI, automation, or leadership]"
       }
     ]
   },
@@ -321,20 +325,20 @@ const CV_DATA = {
     "pitch": "Whether you’re building a product, improving a process, or exploring automation, I’d be glad to connect and exchange ideas.",
     "primaryCta": {
       "label": "Email me ↗",
-      "email": "ahmad.abuauf@gmail.com"
+      "email": "your.email@example.com"
     },
     "secondaryCta": {
       "label": "Connect on LinkedIn",
-      "url": "https://www.linkedin.com/in/ahmadauf/"
+      "url": "https://www.linkedin.com/"
     },
     "cardEyebrow": "CONTACT DETAILS",
     "links": [
       {
-        "label": "ahmad.abuauf@gmail.com",
+        "label": "your.email@example.com",
         "href": "mailto:your.email@example.com"
       },
       {
-        "label": "https://www.linkedin.com/in/ahmadauf/",
+        "label": "linkedin.com/in/your-profile",
         "href": "https://www.linkedin.com/"
       },
       {
@@ -342,7 +346,7 @@ const CV_DATA = {
         "href": "https://github.com/"
       },
       {
-        "label": "Cologne, Germany",
+        "label": "[City, Country]",
         "href": null
       }
     ],
