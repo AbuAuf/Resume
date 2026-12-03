@@ -302,19 +302,15 @@ const CV_DATA = {
     "items": [
       {
         "title": "MBA — In Progress",
-        "subtitle": "[Business school] • [Expected completion]"
+        "subtitle": "Arab Academy for Management, Banking and Financial Studies • March 2028"
       },
       {
-        "title": "Bachelor’s Degree — Telecommunications Engineering",
-        "subtitle": "[University] • [Graduation year]"
+        "title": "Diplome in Psychological Counseling and Disorders",
+        "subtitle": "Ain Shams University • 2026 "
       },
       {
-        "title": "Professional Certifications",
-        "subtitle": "[Add relevant certifications, providers, and dates]"
-      },
-      {
-        "title": "Continuous Learning",
-        "subtitle": "[Add courses in product management, AI, automation, or leadership]"
+        "title": "Degree or CertifiBachelor’s Degree — Telecommunications Engineering",
+        "subtitle": "Shorouk Academy • 2018"
       }
     ]
   },
@@ -325,20 +321,20 @@ const CV_DATA = {
     "pitch": "Whether you’re building a product, improving a process, or exploring automation, I’d be glad to connect and exchange ideas.",
     "primaryCta": {
       "label": "Email me ↗",
-      "email": "your.email@example.com"
+      "email": "ahmad.abuauf@gmail.com"
     },
     "secondaryCta": {
       "label": "Connect on LinkedIn",
-      "url": "https://www.linkedin.com/"
+      "url": "https://www.linkedin.com/in/ahmadauf/"
     },
     "cardEyebrow": "CONTACT DETAILS",
     "links": [
       {
-        "label": "your.email@example.com",
+        "label": "ahmad.abuauf@gmail.com",
         "href": "mailto:your.email@example.com"
       },
       {
-        "label": "linkedin.com/in/your-profile",
+        "label": "https://www.linkedin.com/in/ahmadauf/",
         "href": "https://www.linkedin.com/"
       },
       {
@@ -346,7 +342,7 @@ const CV_DATA = {
         "href": "https://github.com/"
       },
       {
-        "label": "[City, Country]",
+        "label": "Cologne, Germany",
         "href": null
       }
     ],
