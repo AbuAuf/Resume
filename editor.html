@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Data Editor</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111c2e;
+    --card: #16243b;
+    --input-bg: #0d1626;
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #69d5c4;
+    --accent-dark: #09201f;
+    --danger: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(11, 18, 32, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .topbar h1 span { color: var(--accent); }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary {
+    background: var(--accent);
+    color: var(--accent-dark);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .btn.danger {
+    color: var(--danger);
+    border-color: rgba(248, 113, 113, 0.3);
+    background: rgba(248, 113, 113, 0.08);
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+  .btn.small {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  .layout {
+    max-width: 1100px;
+    margin: 24px auto 80px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 76px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: grid;
+    gap: 4px;
+  }
+  .nav-tab {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    background: rgba(105, 213, 196, 0.14);
+    color: var(--accent);
+  }
+  .section-panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+  }
+  .section-panel.active { display: block; }
+  .section-panel h2 {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+  }
+  .section-desc {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.92rem;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  textarea {
+    min-height: 82px;
+    resize: vertical;
+  }
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .item-header strong {
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 1fr 90px auto;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+  }
+  .status-banner {
+    background: rgba(105, 213, 196, 0.12);
+    border: 1px solid rgba(105, 213, 196, 0.35);
+    color: var(--accent);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    margin-bottom: 18px;
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>CV Data Editor <span>.js</span></h1>
+  <div class="toolbar">
+    <label class="btn" for="importJsInput" style="text-transform:none;letter-spacing:0;color:var(--text);">
+      📂 Load cv-data.js
+      <input type="file" id="importJsInput" accept=".js" hidden>
+    </label>
+    <button class="btn" type="button" id="copyCodeBtn">📋 Copy JS Code</button>
+    <button class="btn primary" type="button" id="downloadJsBtn">⬇ Download cv-data.js</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebarTabs">
+    <button class="nav-tab active" data-tab="site">1. Site &amp; Hero</button>
+    <button class="nav-tab" data-tab="about">2. About &amp; Pillars</button>
+    <button class="nav-tab" data-tab="experience">3. Experience</button>
+    <button class="nav-tab" data-tab="skills">4. Skills</button>
+    <button class="nav-tab" data-tab="projects">5. Projects</button>
+    <button class="nav-tab" data-tab="education">6. Education</button>
+    <button class="nav-tab" data-tab="contact">7. Contact</button>
+  </aside>
+
+  <main>
+    <div class="status-banner" id="statusBanner"></div>
+
+    <!-- 1. SITE & HERO -->
+    <section class="section-panel active" id="tab-site">
+      <h2>Site &amp; Hero Section</h2>
+      <p class="section-desc">Edit your name, browser title, main headline, CV download link, and profile badge.</p>
+
+      <div class="grid-2">
+        <div class="field"><label>Brand Name</label><input type="text" id="site_brand"></div>
+        <div class="field"><label>Brand Accent Symbol</label><input type="text" id="site_brandAccent"></div>
+        <div class="field"><label>Browser Page Title</label><input type="text" id="site_pageTitle"></div>
+        <div class="field"><label>Copyright Name</label><input type="text" id="site_copyrightName"></div>
+      </div>
+      <div class="field"><label>Meta Description</label><input type="text" id="site_metaDescription"></div>
+      <div class="field"><label>Footer Tagline</label><input type="text" id="site_footerTagline"></div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:24px 0;">
+
+      <div class="field"><label>Hero Eyebrow</label><input type="text" id="hero_eyebrow"></div>
+      <div class="field"><label>Hero Headline Lines (one line per row — supports &lt;em&gt; tags)</label><textarea id="hero_headlineLines"></textarea></div>
+      <div class="field"><label>Hero Summary</label><textarea id="hero_summary"></textarea></div>
+
+      <div class="grid-2">
+        <div class="field"><label>Primary Button Label</label><input type="text" id="hero_ctaLabel"></div>
+        <div class="field"><label>Primary Button Link</label><input type="text" id="hero_ctaHref"></div>
+        <div class="field"><label>CV Button Label</label><input type="text" id="hero_cvLabel"></div>
+        <div class="field"><label>CV PDF File Path / URL</label><input type="text" id="hero_cvUrl" placeholder="./Your-Name-CV.pdf"></div>
+        <div class="field"><label>LinkedIn Button Label</label><input type="text" id="hero_liLabel"></div>
+        <div class="field"><label>LinkedIn URL</label><input type="text" id="hero_liUrl"></div>
+        <div class="field"><label>Profile Image Path / URL (optional)</label><input type="text" id="hero_profileImg" placeholder="./profile.jpg"></div>
+        <div class="field"><label>Profile Status Badge</label><input type="text" id="hero_badgeText"></div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="section-panel" id="tab-about">
+      <h2>About &amp; Core Pillars</h2>
+      <p class="section-desc">Customize your bio paragraphs and the 3 interactive highlight cards.</p>
+
+      <div class="grid-2">
+        <div class="field"><label>Eyebrow</label><input type="text" id="about_eyebrow"></div>
+        <div class="field"><label>Heading</label><input type="text" id="about_heading"></div>
+      </div>
+      <div class="field"><label>Section Intro</label><textarea id="about_intro"></textarea></div>
+      <div class="field"><label>Bio Paragraphs (separate paragraphs with a blank line)</label><textarea id="about_paragraphs" style="min-height:130px;"></textarea></div>
+
+      <div id="pillarsContainer"></div>
+      <button class="btn small" type="button" id="addPillarBtn">+ Add Pillar Card</button>
+    </section>
+
+    <!-- 3. EXPERIENCE -->
+    <section class="section-panel" id="tab-experience">
+      <h2>Work Experience</h2>
+      <p class="section-desc">Add, remove, or reorder roles in your career timeline.</p>
+
+      <div class="grid-2">
+        <div class="field"><label>Eyebrow</label><input type="text" id="exp_eyebrow"></div>
+        <div class="field"><label>Heading</label><input type="text" id="exp_heading"></div>
+      </div>
+      <div class="field"><label>Section Intro</label><textarea id="exp_intro"></textarea></div>
+
+      <div id="experienceContainer"></div>
+      <button class="btn primary small" type="button" id="addExpBtn">+ Add Experience Role</button>
+    </section>
+
+    <!-- 4. SKILLS -->
+    <section class="section-panel" id="tab-skills">
+      <h2>Skills &amp; Toolkit</h2>
+      <p class="section-desc">Edit skill categories, individual skills, and proficiency percentages (0–100).</p>
+
+      <div class="grid-2">
+        <div class="field"><label>Eyebrow</label><input type="text" id="skills_eyebrow"></div>
+        <div class="field"><label>Heading</label><input type="text" id="skills_heading"></div>
+      </div>
+      <div class="field"><label>Section Intro</label><textarea id="skills_intro"></textarea></div>
+
+      <div id="skillsContainer"></div>
+      <button class="btn primary small" type="button" id="addSkillCatBtn">+ Add Skill Category</button>
+    </section>
+
+    <!-- 5. PROJECTS -->
+    <section class="section-panel" id="tab-projects">
+      <h2>Selected Projects</h2>
+      <p class="section-desc">Showcase your key initiatives, challenges, and outcomes.</p>
+
+      <div class="grid-2">
+        <div class="field"><label>Eyebrow</label><input type="text" id="proj_eyebrow"></div>
+        <div class="field"><label>Heading</label><input type="text" id="proj_heading"></div>
+      </div>
+      <div class="field"><label>Section Intro</label><textarea id="proj_intro"></textarea></div>
+
+      <div id="projectsContainer"></div>
+      <button class="btn primary small" type="button" id="addProjectBtn">+ Add Project</button>
+    </section>
+
+    <!-- 6. EDUCATION -->
+    <section class="section-panel" id="tab-education">
+      <h2>Education &amp; Certifications</h2>
+      <p class="section-desc">Manage degrees, certifications, and continuous learning items.</p>
+
+      <div class="grid-2">
+        <div class="field"><label>Eyebrow</label><input type="text" id="edu_eyebrow"></div>
+        <div class="field"><label>Heading</label><input type="text" id="edu_heading"></div>
+      </div>
+      <div class="field"><label>Section Intro</label><textarea id="edu_intro"></textarea></div>
+
+      <div id="educationContainer"></div>
+      <button class="btn primary small" type="button" id="addEduBtn">+ Add Education Entry</button>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section class="section-panel" id="tab-contact">
+      <h2>Contact Details</h2>
+      <p class="section-desc">Update your email address, social links, and location.</p>
+
+      <div class="grid-2">
+        <div class="field"><label>Eyebrow</label><input type="text" id="contact_eyebrow"></div>
+        <div class="field"><label>Heading</label><input type="text" id="contact_heading"></div>
+      </div>
+      <div class="field"><label>Section Intro</label><textarea id="contact_intro"></textarea></div>
+      <div class="field"><label>Contact Pitch Paragraph</label><textarea id="contact_pitch"></textarea></div>
+
+      <div class="grid-2">
+        <div class="field"><label>Email Button Label</label><input type="text" id="contact_emailLabel"></div>
+        <div class="field"><label>Email Address</label><input type="text" id="contact_email"></div>
+        <div class="field"><label>LinkedIn Button Label</label><input type="text" id="contact_liLabel"></div>
+        <div class="field"><label>LinkedIn URL</label><input type="text" id="contact_liUrl"></div>
+      </div>
+
+      <h3 style="margin:20px 0 10px;font-size:1rem;">Contact Card Links</h3>
+      <div id="contactLinksContainer"></div>
+      <button class="btn small" type="button" id="addContactLinkBtn">+ Add Contact Link / Line</button>
+    </section>
+  </main>
+</div>
+
+<!-- Automatically loads existing cv-data.js if present in the same folder -->
+<script src="cv-data.js" onerror="window.CV_DATA = null;"></script>
+<script>
+const DEFAULT_DATA = {
+  site: {
+    brand: "PORTFOLIO",
+    brandAccent: ".",
+    pageTitle: "Your Name | Product & Technology",
+    metaDescription: "Professional portfolio and interactive resume",
+    copyrightName: "Your Name",
+    footerTagline: "Designed to communicate clarity, capability, and impact."
+  },
+  hero: {
+    eyebrow: "PRODUCT • TECHNOLOGY • TRANSFORMATION",
+    headlineLines: ["Building Products.", "<em>Transforming</em>", "Processes."],
+    summary: "I connect business needs with technology, turning complex challenges into practical products, automated processes, and measurable outcomes.",
+    ctaPrimary: { label: "Contact me ↗", href: "#contact" },
+    cvDownload: {
+      label: "Download CV ↓",
+      url: "",
+      alertWhenEmpty: "Replace cvDownload.url in cv-data.js with your CV PDF file path."
+    },
+    linkedin: { label: "LinkedIn ↗", url: "https://www.linkedin.com/" },
+    editHint: "Replace the sample details and links with your own information.",
+    profile: {
+      imageUrl: "",
+      placeholderTitle: "Add your profile photo",
+      placeholderSubtitle: "Recommended: portrait image",
+      uploadLabel: "Upload image",
+      badgeText: "OPEN TO OPPORTUNITIES"
+    }
+  },
+  about: {
+    eyebrow: "A LITTLE ABOUT ME",
+    heading: "Beyond the Job Title",
+    intro: "A multidisciplinary technology professional working across product thinking, engineering execution, and business transformation.",
+    paragraphs: [
+      "I am a technology and product professional with experience across product development, test automation, RPA, and digital transformation in sectors including telecommunications, insurance, healthcare, and the public sector.",
+      "My approach combines structured problem-solving, stakeholder collaboration, and a practical understanding of technology. I enjoy translating business challenges into clear priorities, scalable solutions, and outcomes that make a difference."
+    ],
+    editHint: "Tip: click the paragraphs to edit their text directly in your browser.",
+    pillars: [
+      {
+        title: "01 / Product & Project Management",
+        subtitle: "From requirements to outcomes.",
+        detail: "Bringing structure to ambiguity: clarifying needs, prioritizing backlogs, aligning stakeholders, and guiding delivery."
+      },
+      {
+        title: "02 / Automation & Engineering",
+        subtitle: "Building quality into delivery.",
+        detail: "Designing reliable automation approaches, improving test coverage, and connecting engineering practices to delivery quality."
+      },
+      {
+        title: "03 / Digital Transformation",
+        subtitle: "Making change practical.",
+        detail: "Identifying opportunities to simplify operations through RPA, low-code platforms, emerging technologies, and process redesign."
+      }
+    ]
+  },
+  experience: {
+    eyebrow: "CAREER JOURNEY",
+    heading: "Where I’ve Made an Impact",
+    intro: "A selection of roles and contributions. Expand each entry to explore responsibilities and achievements.",
+    items: [
+      {
+        logo: "EX",
+        company: "Expleo",
+        role: "Senior Test Automation Engineer",
+        meta: "Cologne, Germany • Aug 2022 – Sep 2024",
+        defaultOpen: true,
+        summary: "Supported quality engineering and automation initiatives across enterprise environments and multiple business domains.",
+        bullets: [
+          "Designed and maintained automated test solutions for web, desktop, SAP, and database applications.",
+          "Worked with cross-functional teams to improve test strategy, delivery confidence, and release quality.",
+          "Applied automation frameworks and tools including Selenium, Playwright, Cypress, UFT, Tosca, and JavaScript/Java.",
+          "Contributed to measurable improvements in testing efficiency and execution time."
+        ],
+        tags: ["Test Automation", "Quality Engineering", "Selenium", "Playwright", "Agile"]
+      }
+    ]
+  },
+  skills: {
+    eyebrow: "CAPABILITIES",
+    heading: "My Technical & Strategic Toolkit",
+    intro: "Select a discipline to explore relevant skills. Adjust the labels and indicators to reflect your current strengths.",
+    editHint: "Skill levels are illustrative. Edit the percentages in cv-data.js.",
+    categories: {
+      product: {
+        tabLabel: "Product Management",
+        title: "Product Management",
+        items: [
+          ["Product strategy", 75],
+          ["Roadmap & prioritization", 80]
+        ]
+      }
+    }
+  },
+  projects: {
+    eyebrow: "SELECTED WORK",
+    heading: "Ideas Turned Into Solutions",
+    intro: "Showcase selected projects, the challenge behind each one, and the impact of the solution.",
+    items: [
+      {
+        category: "AUTOMATION",
+        title: "Customer Care RPA",
+        summary: "Automating repetitive service workflows to improve operational efficiency.",
+        details: "Challenge: [Describe the business problem]. Solution: [Explain your approach, tools, and role]. Impact: [Add verified metrics or outcomes].",
+        imageUrl: ""
+      }
+    ]
+  },
+  education: {
+    eyebrow: "FOUNDATION & GROWTH",
+    heading: "Education & Development",
+    intro: "Academic foundations and ongoing learning that support a broader technology and business perspective.",
+    items: [
+      { title: "MBA — In Progress", subtitle: "[Business school] • [Expected completion]" }
+    ]
+  },
+  contact: {
+    eyebrow: "LET’S CONNECT",
+    heading: "Have a challenge in mind?",
+    intro: "I’m interested in opportunities where technology, people, and business outcomes come together.",
+    pitch: "Whether you’re building a product, improving a process, or exploring automation, I’d be glad to connect and exchange ideas.",
+    primaryCta: { label: "Email me ↗", email: "your.email@example.com" },
+    secondaryCta: { label: "Connect on LinkedIn", url: "https://www.linkedin.com/" },
+    cardEyebrow: "CONTACT DETAILS",
+    links: [
+      { label: "your.email@example.com", href: "mailto:your.email@example.com" },
+      { label: "[City, Country]", href: null }
+    ],
+    editHint: "Replace sample links and contact details before publishing."
+  }
+};
+
+let state = structuredClone(typeof CV_DATA !== "undefined" && CV_DATA ? CV_DATA : DEFAULT_DATA);
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+function showStatus(msg) {
+  const banner = $("#statusBanner");
+  banner.textContent = msg;
+  banner.style.display = "block";
+  clearTimeout(banner._timer);
+  banner._timer = setTimeout(() => { banner.style.display = "none"; }, 4000);
+}
+
+// Tab switching
+$$("#sidebarTabs .nav-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $$("#sidebarTabs .nav-tab").forEach(b => b.classList.remove("active"));
+    $$(".section-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $(`#tab-${btn.dataset.tab}`).classList.add("active");
+  });
+});
+
+function populateForm() {
+  // Site & Hero
+  $("#site_brand").value = state.site.brand || "";
+  $("#site_brandAccent").value = state.site.brandAccent || "";
+  $("#site_pageTitle").value = state.site.pageTitle || "";
+  $("#site_metaDescription").value = state.site.metaDescription || "";
+  $("#site_copyrightName").value = state.site.copyrightName || "";
+  $("#site_footerTagline").value = state.site.footerTagline || "";
+
+  $("#hero_eyebrow").value = state.hero.eyebrow || "";
+  $("#hero_headlineLines").value = (state.hero.headlineLines || []).join("\n");
+  $("#hero_summary").value = state.hero.summary || "";
+  $("#hero_ctaLabel").value = state.hero.ctaPrimary?.label || "";
+  $("#hero_ctaHref").value = state.hero.ctaPrimary?.href || "";
+  $("#hero_cvLabel").value = state.hero.cvDownload?.label || "";
+  $("#hero_cvUrl").value = state.hero.cvDownload?.url || "";
+  $("#hero_liLabel").value = state.hero.linkedin?.label || "";
+  $("#hero_liUrl").value = state.hero.linkedin?.url || "";
+  $("#hero_profileImg").value = state.hero.profile?.imageUrl || "";
+  $("#hero_badgeText").value = state.hero.profile?.badgeText || "";
+
+  // About
+  $("#about_eyebrow").value = state.about.eyebrow || "";
+  $("#about_heading").value = state.about.heading || "";
+  $("#about_intro").value = state.about.intro || "";
+  $("#about_paragraphs").value = (state.about.paragraphs || []).join("\n\n");
+  renderPillars();
+
+  // Experience
+  $("#exp_eyebrow").value = state.experience.eyebrow || "";
+  $("#exp_heading").value = state.experience.heading || "";
+  $("#exp_intro").value = state.experience.intro || "";
+  renderExperience();
+
+  // Skills
+  $("#skills_eyebrow").value = state.skills.eyebrow || "";
+  $("#skills_heading").value = state.skills.heading || "";
+  $("#skills_intro").value = state.skills.intro || "";
+  renderSkills();
+
+  // Projects
+  $("#proj_eyebrow").value = state.projects.eyebrow || "";
+  $("#proj_heading").value = state.projects.heading || "";
+  $("#proj_intro").value = state.projects.intro || "";
+  renderProjects();
+
+  // Education
+  $("#edu_eyebrow").value = state.education.eyebrow || "";
+  $("#edu_heading").value = state.education.heading || "";
+  $("#edu_intro").value = state.education.intro || "";
+  renderEducation();
+
+  // Contact
+  $("#contact_eyebrow").value = state.contact.eyebrow || "";
+  $("#contact_heading").value = state.contact.heading || "";
+  $("#contact_intro").value = state.contact.intro || "";
+  $("#contact_pitch").value = state.contact.pitch || "";
+  $("#contact_emailLabel").value = state.contact.primaryCta?.label || "";
+  $("#contact_email").value = state.contact.primaryCta?.email || "";
+  $("#contact_liLabel").value = state.contact.secondaryCta?.label || "";
+  $("#contact_liUrl").value = state.contact.secondaryCta?.url || "";
+  renderContactLinks();
+}
+
+function renderPillars() {
+  const wrap = $("#pillarsContainer");
+  wrap.innerHTML = "";
+  state.about.pillars.forEach((p, idx) => {
+    const div = document.createElement("div");
+    div.className = "item-card";
+    div.innerHTML = `
+      <div class="item-header">
+        <strong>Pillar #${idx + 1}</strong>
+        <button class="btn danger" type="button">Remove</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Title</label><input type="text" data-k="title"></div>
+        <div class="field"><label>Subtitle</label><input type="text" data-k="subtitle"></div>
+      </div>
+      <div class="field"><label>Expanded Detail</label><textarea data-k="detail"></textarea></div>
+    `;
+    div.querySelector('[data-k="title"]').value = p.title || "";
+    div.querySelector('[data-k="subtitle"]').value = p.subtitle || "";
+    div.querySelector('[data-k="detail"]').value = p.detail || "";
+    div.querySelectorAll("input, textarea").forEach(el => {
+      el.addEventListener("input", () => { p[el.dataset.k] = el.value; });
+    });
+    div.querySelector(".danger").addEventListener("click", () => {
+      state.about.pillars.splice(idx, 1);
+      renderPillars();
+    });
+    wrap.appendChild(div);
+  });
+}
+
+$("#addPillarBtn").addEventListener("click", () => {
+  state.about.pillars.push({ title: "New Pillar", subtitle: "Short summary", detail: "Detailed description..." });
+  renderPillars();
+});
+
+function renderExperience() {
+  const wrap = $("#experienceContainer");
+  wrap.innerHTML = "";
+  state.experience.items.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "item-card";
+    div.innerHTML = `
+      <div class="item-header">
+        <strong>Role #${idx + 1}: ${item.company || "Untitled"}</strong>
+        <button class="btn danger" type="button">Remove Role</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Company Name</label><input type="text" data-k="company"></div>
+        <div class="field"><label>Logo Initials (2–3 chars)</label><input type="text" data-k="logo"></div>
+        <div class="field"><label>Job Title</label><input type="text" data-k="role"></div>
+        <div class="field"><label>Location &amp; Dates</label><input type="text" data-k="meta"></div>
+      </div>
+      <label class="checkbox-row"><input type="checkbox" data-k="defaultOpen"> Expanded by default on page load</label>
+      <div class="field"><label>Role Summary</label><textarea data-k="summary"></textarea></div>
+      <div class="field"><label>Bullet Points (one per line)</label><textarea data-k="bullets" style="min-height:110px;"></textarea></div>
+      <div class="field"><label>Tags (comma-separated)</label><input type="text" data-k="tags"></div>
+    `;
+    div.querySelector('[data-k="company"]').value = item.company || "";
+    div.querySelector('[data-k="logo"]').value = item.logo || "";
+    div.querySelector('[data-k="role"]').value = item.role || "";
+    div.querySelector('[data-k="meta"]').value = item.meta || "";
+    div.querySelector('[data-k="defaultOpen"]').checked = Boolean(item.defaultOpen);
+    div.querySelector('[data-k="summary"]').value = item.summary || "";
+    div.querySelector('[data-k="bullets"]').value = (item.bullets || []).join("\n");
+    div.querySelector('[data-k="tags"]').value = (item.tags || []).join(", ");
+
+    div.querySelectorAll("input, textarea").forEach(el => {
+      el.addEventListener("input", () => {
+        const k = el.dataset.k;
+        if (k === "defaultOpen") item.defaultOpen = el.checked;
+        else if (k === "bullets") item.bullets = el.value.split("\n").map(s => s.trim()).filter(Boolean);
+        else if (k === "tags") item.tags = el.value.split(",").map(s => s.trim()).filter(Boolean);
+        else item[k] = el.value;
+        if (k === "company") div.querySelector(".item-header strong").textContent = `Role #${idx + 1}: ${item.company || "Untitled"}`;
+      });
+    });
+
+    div.querySelector(".danger").addEventListener("click", () => {
+      state.experience.items.splice(idx, 1);
+      renderExperience();
+    });
+    wrap.appendChild(div);
+  });
+}
+
+$("#addExpBtn").addEventListener("click", () => {
+  state.experience.items.push({
+    logo: "NEW",
+    company: "Company Name",
+    role: "Your Role",
+    meta: "City, Country • Start – End",
+    defaultOpen: false,
+    summary: "Brief summary of your impact.",
+    bullets: ["Key achievement one", "Key achievement two"],
+    tags: ["Skill 1", "Skill 2"]
+  });
+  renderExperience();
+});
+
+function renderSkills() {
+  const wrap = $("#skillsContainer");
+  wrap.innerHTML = "";
+  Object.entries(state.skills.categories).forEach(([key, cat]) => {
+    const div = document.createElement("div");
+    div.className = "item-card";
+    div.innerHTML = `
+      <div class="item-header">
+        <strong>Category: ${cat.tabLabel || key}</strong>
+        <button class="btn danger" type="button">Remove Category</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Tab Label</label><input type="text" data-k="tabLabel"></div>
+        <div class="field"><label>Panel Heading</label><input type="text" data-k="title"></div>
+      </div>
+      <label style="display:block;margin-bottom:8px;">Skills &amp; Percentages</label>
+      <div class="skills-rows"></div>
+      <button class="btn small add-skill-btn" type="button">+ Add Skill</button>
+    `;
+    div.querySelector('[data-k="tabLabel"]').value = cat.tabLabel || "";
+    div.querySelector('[data-k="title"]').value = cat.title || "";
+
+    div.querySelector('[data-k="tabLabel"]').addEventListener("input", e => {
+      cat.tabLabel = e.target.value;
+      div.querySelector(".item-header strong").textContent = `Category: ${cat.tabLabel || key}`;
+    });
+    div.querySelector('[data-k="title"]').addEventListener("input", e => {
+      cat.title = e.target.value;
+    });
+
+    const rowsWrap = div.querySelector(".skills-rows");
+    function renderSkillRows() {
+      rowsWrap.innerHTML = "";
+      cat.items.forEach((pair, sIdx) => {
+        const row = document.createElement("div");
+        row.className = "skill-row";
+        row.innerHTML = `
+          <input type="text" placeholder="Skill name">
+          <input type="number" min="0" max="100" placeholder="%">
+          <button class="btn danger" type="button">✕</button>
+        `;
+        const [nameIn, valIn, delBtn] = row.children;
+        nameIn.value = pair[0];
+        valIn.value = pair[1];
+        nameIn.addEventListener("input", () => { pair[0] = nameIn.value; });
+        valIn.addEventListener("input", () => { pair[1] = Math.max(0, Math.min(100, Number(valIn.value) || 0)); });
+        delBtn.addEventListener("click", () => {
+          cat.items.splice(sIdx, 1);
+          renderSkillRows();
+        });
+        rowsWrap.appendChild(row);
+      });
+    }
+    renderSkillRows();
+
+    div.querySelector(".add-skill-btn").addEventListener("click", () => {
+      cat.items.push(["New Skill", 80]);
+      renderSkillRows();
+    });
+
+    div.querySelector(".danger").addEventListener("click", () => {
+      delete state.skills.categories[key];
+      renderSkills();
+    });
+
+    wrap.appendChild(div);
+  });
+}
+
+$("#addSkillCatBtn").addEventListener("click", () => {
+  const id = "cat_" + Date.now().toString(36);
+  state.skills.categories[id] = {
+    tabLabel: "New Category",
+    title: "New Category",
+    items: [["Skill Name", 80]]
+  };
+  renderSkills();
+});
+
+function renderProjects() {
+  const wrap = $("#projectsContainer");
+  wrap.innerHTML = "";
+  state.projects.items.forEach((proj, idx) => {
+    const div = document.createElement("div");
+    div.className = "item-card";
+    div.innerHTML = `
+      <div class="item-header">
+        <strong>Project #${idx + 1}: ${proj.title || "Untitled"}</strong>
+        <button class="btn danger" type="button">Remove Project</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Category Eyebrow</label><input type="text" data-k="category"></div>
+        <div class="field"><label>Project Title</label><input type="text" data-k="title"></div>
+      </div>
+      <div class="field"><label>Short Summary</label><textarea data-k="summary"></textarea></div>
+      <div class="field"><label>Expanded Case Study Details</label><textarea data-k="details"></textarea></div>
+      <div class="field"><label>Image URL / Path (optional)</label><input type="text" data-k="imageUrl" placeholder="./project-1.png"></div>
+    `;
+    ["category", "title", "summary", "details", "imageUrl"].forEach(k => {
+      const el = div.querySelector(`[data-k="${k}"]`);
+      el.value = proj[k] || "";
+      el.addEventListener("input", () => {
+        proj[k] = el.value;
+        if (k === "title") div.querySelector(".item-header strong").textContent = `Project #${idx + 1}: ${proj.title || "Untitled"}`;
+      });
+    });
+    div.querySelector(".danger").addEventListener("click", () => {
+      state.projects.items.splice(idx, 1);
+      renderProjects();
+    });
+    wrap.appendChild(div);
+  });
+}
+
+$("#addProjectBtn").addEventListener("click", () => {
+  state.projects.items.push({
+    category: "CATEGORY",
+    title: "Project Name",
+    summary: "Brief overview of the project.",
+    details: "Challenge: ... Solution: ... Impact: ...",
+    imageUrl: ""
+  });
+  renderProjects();
+});
+
+function renderEducation() {
+  const wrap = $("#educationContainer");
+  wrap.innerHTML = "";
+  state.education.items.forEach((edu, idx) => {
+    const div = document.createElement("div");
+    div.className = "item-card";
+    div.innerHTML = `
+      <div class="item-header">
+        <strong>Entry #${idx + 1}</strong>
+        <button class="btn danger" type="button">Remove</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Degree / Title</label><input type="text" data-k="title"></div>
+        <div class="field"><label>Institution &amp; Year</label><input type="text" data-k="subtitle"></div>
+      </div>
+    `;
+    ["title", "subtitle"].forEach(k => {
+      const el = div.querySelector(`[data-k="${k}"]`);
+      el.value = edu[k] || "";
+      el.addEventListener("input", () => { edu[k] = el.value; });
+    });
+    div.querySelector(".danger").addEventListener("click", () => {
+      state.education.items.splice(idx, 1);
+      renderEducation();
+    });
+    wrap.appendChild(div);
+  });
+}
+
+$("#addEduBtn").addEventListener("click", () => {
+  state.education.items.push({ title: "Degree or Certification", subtitle: "Institution • Year" });
+  renderEducation();
+});
+
+function renderContactLinks() {
+  const wrap = $("#contactLinksContainer");
+  wrap.innerHTML = "";
+  state.contact.links.forEach((link, idx) => {
+    const div = document.createElement("div");
+    div.className = "skill-row";
+    div.style.gridTemplateColumns = "1fr 1fr auto";
+    div.innerHTML = `
+      <input type="text" placeholder="Display text (e.g. City, Country)">
+      <input type="text" placeholder="URL or mailto: (leave blank for plain text)">
+      <button class="btn danger" type="button">✕</button>
+    `;
+    const [labelIn, hrefIn, delBtn] = div.children;
+    labelIn.value = link.label || "";
+    hrefIn.value = link.href || "";
+    labelIn.addEventListener("input", () => { link.label = labelIn.value; });
+    hrefIn.addEventListener("input", () => { link.href = hrefIn.value.trim() || null; });
+    delBtn.addEventListener("click", () => {
+      state.contact.links.splice(idx, 1);
+      renderContactLinks();
+    });
+    wrap.appendChild(div);
+  });
+}
+
+$("#addContactLinkBtn").addEventListener("click", () => {
+  state.contact.links.push({ label: "New Link", href: "https://" });
+  renderContactLinks();
+});
+
+function syncTopLevelFields() {
+  state.site.brand = $("#site_brand").value;
+  state.site.brandAccent = $("#site_brandAccent").value;
+  state.site.pageTitle = $("#site_pageTitle").value;
+  state.site.metaDescription = $("#site_metaDescription").value;
+  state.site.copyrightName = $("#site_copyrightName").value;
+  state.site.footerTagline = $("#site_footerTagline").value;
+
+  state.hero.eyebrow = $("#hero_eyebrow").value;
+  state.hero.headlineLines = $("#hero_headlineLines").value.split("\n").filter(Boolean);
+  state.hero.summary = $("#hero_summary").value;
+  state.hero.ctaPrimary.label = $("#hero_ctaLabel").value;
+  state.hero.ctaPrimary.href = $("#hero_ctaHref").value;
+  state.hero.cvDownload.label = $("#hero_cvLabel").value;
+  state.hero.cvDownload.url = $("#hero_cvUrl").value.trim();
+  state.hero.linkedin.label = $("#hero_liLabel").value;
+  state.hero.linkedin.url = $("#hero_liUrl").value.trim();
+  state.hero.profile.imageUrl = $("#hero_profileImg").value.trim();
+  state.hero.profile.badgeText = $("#hero_badgeText").value;
+
+  state.about.eyebrow = $("#about_eyebrow").value;
+  state.about.heading = $("#about_heading").value;
+  state.about.intro = $("#about_intro").value;
+  state.about.paragraphs = $("#about_paragraphs").value.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+
+  state.experience.eyebrow = $("#exp_eyebrow").value;
+  state.experience.heading = $("#exp_heading").value;
+  state.experience.intro = $("#exp_intro").value;
+
+  state.skills.eyebrow = $("#skills_eyebrow").value;
+  state.skills.heading = $("#skills_heading").value;
+  state.skills.intro = $("#skills_intro").value;
+
+  state.projects.eyebrow = $("#proj_eyebrow").value;
+  state.projects.heading = $("#proj_heading").value;
+  state.projects.intro = $("#proj_intro").value;
+
+  state.education.eyebrow = $("#edu_eyebrow").value;
+  state.education.heading = $("#edu_heading").value;
+  state.education.intro = $("#edu_intro").value;
+
+  state.contact.eyebrow = $("#contact_eyebrow").value;
+  state.contact.heading = $("#contact_heading").value;
+  state.contact.intro = $("#contact_intro").value;
+  state.contact.pitch = $("#contact_pitch").value;
+  state.contact.primaryCta.label = $("#contact_emailLabel").value;
+  state.contact.primaryCta.email = $("#contact_email").value.trim();
+  state.contact.secondaryCta.label = $("#contact_liLabel").value;
+  state.contact.secondaryCta.url = $("#contact_liUrl").value.trim();
+}
+
+function generateJsContent() {
+  syncTopLevelFields();
+  return `const CV_DATA = ${JSON.stringify(state, null, 2)};\n`;
+}
+
+// Import existing cv-data.js file manually
+$("#importJsInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const code = ev.target.result;
+      const fn = new Function(`${code}; return typeof CV_DATA !== "undefined" ? CV_DATA : null;`);
+      const parsed = fn();
+      if (!parsed || !parsed.site) throw new Error("Invalid CV_DATA structure");
+      state = parsed;
+      populateForm();
+      showStatus(`Loaded "${file.name}" successfully.`);
+    } catch (err) {
+      alert("Could not parse cv-data.js: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+// Download updated cv-data.js
+$("#downloadJsBtn").addEventListener("click", () => {
+  const content = generateJsContent();
+  const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "cv-data.js";
+  a.click();
+  URL.revokeObjectURL(url);
+  showStatus("Downloaded updated cv-data.js! Replace your old file in the project folder.");
+});
+
+// Copy JS code to clipboard
+$("#copyCodeBtn").addEventListener("click", async () => {
+  const content = generateJsContent();
+  await navigator.clipboard.writeText(content);
+  showStatus("Copied cv-data.js code to clipboard!");
+});
+
+populateForm();
+if (typeof CV_DATA !== "undefined" && CV_DATA) {
+  showStatus("Auto-loaded existing cv-data.js from your folder.");
+}
+</script>
+</body>
+</html>
