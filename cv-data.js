@@ -32,7 +32,7 @@ const CV_DATA = {
     },
     editHint: "Replace the sample details and links with your own information.",
     profile: {
-      imageUrl: "", // Optional: set a direct image path like "./profile.jpg"
+      imageUrl: "./profile.jpg", // Optional: set a direct image path like "./profile.jpg"
       placeholderTitle: "Add your profile photo",
       placeholderSubtitle: "Recommended: portrait image",
       uploadLabel: "Upload image",
