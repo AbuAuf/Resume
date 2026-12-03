@@ -21,7 +21,7 @@ const CV_DATA = {
     },
     "cvDownload": {
       "label": "Download CV ↓",
-      "url": "",
+      "url": "/Resume/AhmadAbuAuf_das_dn.pdf",
       "alertWhenEmpty": "Replace cvDownload.url in cv-data.js with your CV PDF file path."
     },
     "linkedin": {
