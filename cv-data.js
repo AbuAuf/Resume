@@ -334,19 +334,19 @@ const CV_DATA = {
     "cardEyebrow": "CONTACT DETAILS",
     "links": [
       {
-        "label": "your.email@example.com",
-        "href": "mailto:your.email@example.com"
+        "label": "ahmad.abuauf@gmail.com",
+        "href": "mailto:ahmad.abuauf@gmail.com"
       },
       {
-        "label": "linkedin.com/in/your-profile",
+        "label": "https://www.linkedin.com/in/ahmadauf/",
         "href": "https://www.linkedin.com/"
       },
       {
-        "label": "github.com/your-username",
+        "label": "https://abuauf.github.io/",
         "href": "https://github.com/"
       },
       {
-        "label": "[City, Country]",
+        "label": "Cologne, Germany",
         "href": null
       }
     ],
