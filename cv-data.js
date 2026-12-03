@@ -30,7 +30,7 @@ const CV_DATA = {
     },
     "editHint": "Replace the sample details and links with your own information.",
     "profile": {
-      "imageUrl": "/profile.jpg",
+      "imageUrl": "/profile.jpeg",
       "placeholderTitle": "Add your profile photo",
       "placeholderSubtitle": "Recommended: portrait image",
       "uploadLabel": "Upload image",
