@@ -155,7 +155,7 @@ const CV_DATA = {
     "eyebrow": "CAPABILITIES",
     "heading": "My Technical & Strategic Toolkit",
     "intro": "Select a discipline to explore relevant skills. Adjust the labels and indicators to reflect your current strengths.",
-    "editHint": "", //"Skill levels are illustrative. Edit the percentages in cv-data.js.",
+    "editHint": "Skill levels are illustrative. Edit the percentages in cv-data.js.",
     "categories": {
       "product": {
         "tabLabel": "Product Management",
