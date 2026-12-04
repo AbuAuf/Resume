@@ -1,6 +1,6 @@
 const CV_DATA = {
   "site": {
-    "brand": "Ahmad AbuAuf",
+    "brand": "PORTFOLIO",
     "brandAccent": ".",
     "pageTitle": "Ahmad AbuAuf | Product & Technology",
     "metaDescription": "Professional portfolio and interactive resume",
@@ -155,7 +155,7 @@ const CV_DATA = {
     "eyebrow": "CAPABILITIES",
     "heading": "My Technical & Strategic Toolkit",
     "intro": "Select a discipline to explore relevant skills. Adjust the labels and indicators to reflect your current strengths.",
-    "editHint": "Skill levels are illustrative. Edit the percentages in cv-data.js.",
+    "editHint": ""//"Skill levels are illustrative. Edit the percentages in cv-data.js.",
     "categories": {
       "product": {
         "tabLabel": "Product Management",
@@ -206,20 +206,28 @@ const CV_DATA = {
         "title": "Test Automation",
         "items": [
           [
-            "Selenium / Playwright",
-            90
+            "Selenium + Java",
+            80
           ],
           [
-            "Cypress / UFT / Tosca",
-            82
+            "UFT + VBScript",
+            95
           ],
           [
             "Framework design",
-            85
+            90
           ],
           [
             "Test strategy",
+            90
+          ],
+          [
+            "Tosca",
             80
+          ],
+          [
+            "Cypress",
+            65
           ]
         ]
       },
@@ -229,19 +237,19 @@ const CV_DATA = {
         "items": [
           [
             "UiPath",
-            82
+            90
           ],
           [
             "Process analysis",
-            80
+            90
           ],
           [
             "Power Platform",
-            72
+            85
           ],
           [
             "Automation opportunity assessment",
-            78
+            90
           ]
         ]
       },
@@ -254,16 +262,20 @@ const CV_DATA = {
             75
           ],
           [
+            "VBScript",
+            95
+          ],
+          [
             "JavaScript",
+            90
+          ],
+          [
+            "SQL",
             75
           ],
           [
             "Python",
-            65
-          ],
-          [
-            "SQL / APIs / Git",
-            72
+            80
           ]
         ]
       },
@@ -370,6 +382,6 @@ const CV_DATA = {
         "href": null
       }
     ],
-     "editHint": "" // "Replace sample links and contact details before publishing."
+    "editHint": "Replace sample links and contact details before publishing."
   }
 };
