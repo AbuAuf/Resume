@@ -370,6 +370,6 @@ const CV_DATA = {
         "href": null
       }
     ],
-    // "editHint": "Replace sample links and contact details before publishing."
+     "editHint": "" // "Replace sample links and contact details before publishing."
   }
 };
