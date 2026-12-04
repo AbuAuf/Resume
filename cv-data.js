@@ -302,19 +302,15 @@ const CV_DATA = {
     "items": [
       {
         "title": "MBA — In Progress",
-        "subtitle": "[Business school] • [Expected completion]"
+        "subtitle": "Arab Academy for Banking, Management and Financial Studies • March 2028"
+      },
+      {
+        "title": "Diplome in Psychological Counseling and Disorders ",
+        "subtitle": "Ain Shams University • 2026"
       },
       {
         "title": "Bachelor’s Degree — Telecommunications Engineering",
-        "subtitle": "[University] • [Graduation year]"
-      },
-      {
-        "title": "Professional Certifications",
-        "subtitle": "[Add relevant certifications, providers, and dates]"
-      },
-      {
-        "title": "Continuous Learning",
-        "subtitle": "[Add courses in product management, AI, automation, or leadership]"
+        "subtitle": "Shorouk Academy • 2018"
       }
     ]
   },
@@ -325,11 +321,11 @@ const CV_DATA = {
     "pitch": "Whether you’re building a product, improving a process, or exploring automation, I’d be glad to connect and exchange ideas.",
     "primaryCta": {
       "label": "Email me ↗",
-      "email": "ahmad.abuauf@gmail.com"
+      "email": "your.email@example.com"
     },
     "secondaryCta": {
       "label": "Connect on LinkedIn",
-      "url": "https://www.linkedin.com/in/ahmadauf/"
+      "url": "https://www.linkedin.com/"
     },
     "cardEyebrow": "CONTACT DETAILS",
     "links": [
