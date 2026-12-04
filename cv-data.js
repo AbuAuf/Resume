@@ -117,13 +117,37 @@ const CV_DATA = {
         "role": "Test Automation Engineer",
         "meta": "Cairo, Egypt • Dec 2018 – April 2020",
         "defaultOpen": false,
-        "summary": "[Add a concise overview of your role and the value you delivered.]",
+        "summary": "Developed and implemented test automation frameworks and tools for a major DACH insurance client, improving testing efficiency and reducing manual effort. Contributed to test strategy, automation development, and Agile delivery across web and enterprise applications.",
         "bullets": [
-          "[Responsibility or achievement one]",
-          "[Responsibility or achievement two]",
-          "[Responsibility or achievement three]"
+          "• Built automation frameworks for a major DACH-region insurance client using VBScript and Selenium",
+          "• Automated regression and manual test workflows, improving test efficiency and reducing repetitive manual effort.",
+          "• Designed, executed, and analyzed test scenarios across web and enterprise application environments.",
+          "• Co-developed a Java and JavaFX Selenium tool that enabled non-technical testers to create and run automated web application tests.",
+          "• Contributed to product design, implementation, and Agile delivery within a cross-functional Scrum team."
         ],
-        "tags": []
+        "tags": [
+          "Test Automation",
+          "Automation Framework Development",
+          "Selenium",
+          "VBScript",
+          "Java",
+          "JavaFX",
+          "Regression Testing",
+          "Manual Testing",
+          "Test Case Design",
+          "Test Execution",
+          "Test Analysis",
+          "Web Application Testing",
+          "Enterprise Application Testing",
+          "Agile Methodology",
+          "Scrum",
+          "Software Testing",
+          "Quality Assurance (QA)",
+          "CI/CD",
+          "Cross-functional Collaboration",
+          "Test Process Optimization",
+          "Insurance Domain."
+        ]
       }
     ]
   },
