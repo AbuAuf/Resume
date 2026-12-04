@@ -1,6 +1,6 @@
 const CV_DATA = {
   "site": {
-    "brand": "PORTFOLIO",
+    "brand": "Ahmad AbuAuf",
     "brandAccent": ".",
     "pageTitle": "Ahmad AbuAuf | Product & Technology",
     "metaDescription": "Professional portfolio and interactive resume",
