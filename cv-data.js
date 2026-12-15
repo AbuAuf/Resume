@@ -91,7 +91,7 @@ const CV_DATA = {
         ]
       },
       {
-        "logo": "VO",
+        "logo": "/Resume/assets/vois.jpeg",
         "company": "Vodafone Intelligent Solutions (VOIS)",
         "role": "Project Manager / RPA & Digital Solutions",
         "meta": "Cairo, Egypt • Apr 2020 – Jul 2022",
@@ -112,7 +112,7 @@ const CV_DATA = {
         ]
       },
       {
-        "logo": "Ex",
+        "logo": "/Resume/assets/expleo.jpeg",
         "company": "Expleo Group",
         "role": "Test Automation Engineer",
         "meta": "Cairo, Egypt • Dec 2018 – April 2020",
