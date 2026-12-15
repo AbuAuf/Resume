@@ -112,7 +112,7 @@ const CV_DATA = {
         ]
       },
       {
-        "logo": "+",
+        "logo": "https://media.licdn.com/dms/image/v2/D4E0BAQEd4C24oqWKyQ/company-logo_400_400/B4EZ9Myy55JMAU-/0/1783699812242/expleo_group_logo?e=1798675200&v=beta&t=2cobeAT_vkD5oO-GFQ7javDWHpFN_RThzzdhQB38NIA",
         "company": "Expleo Group",
         "role": "Test Automation Engineer",
         "meta": "Cairo, Egypt • Dec 2018 – April 2020",
