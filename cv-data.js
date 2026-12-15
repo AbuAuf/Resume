@@ -70,7 +70,7 @@ const CV_DATA = {
     "intro": "A selection of roles and contributions. Expand each entry to explore responsibilities and achievements.",
     "items": [
       {
-        "logo": "EX",
+        "logo": "/Resume/expleo.jpeg",
         "company": "Expleo Group",
         "role": "Senior Test Automation Engineer",
         "meta": "Cologne, Germany • Aug 2022 – Sep 2024",
@@ -112,7 +112,7 @@ const CV_DATA = {
         ]
       },
       {
-        "logo": "https://media.licdn.com/dms/image/v2/D4E0BAQEd4C24oqWKyQ/company-logo_400_400/B4EZ9Myy55JMAU-/0/1783699812242/expleo_group_logo?e=1798675200&v=beta&t=2cobeAT_vkD5oO-GFQ7javDWHpFN_RThzzdhQB38NIA",
+        "logo": "Ex",
         "company": "Expleo Group",
         "role": "Test Automation Engineer",
         "meta": "Cairo, Egypt • Dec 2018 – April 2020",
