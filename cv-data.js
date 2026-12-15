@@ -28,7 +28,7 @@ const CV_DATA = {
       "label": "LinkedIn ↗",
       "url": "https://www.linkedin.com/in/ahmadauf/"
     },
-    "editHint": "Replace the sample details and links with your own information.",
+    "editHint": ".",
     "profile": {
       "imageUrl": "/Resume/profile.jpeg",
       "placeholderTitle": "Add your profile photo",
@@ -45,7 +45,7 @@ const CV_DATA = {
       "I am a technology and product professional with experience across product development, test automation, RPA, and digital transformation in sectors including telecommunications, insurance, healthcare, and the public sector.",
       "My approach combines structured problem-solving, stakeholder collaboration, and a practical understanding of technology. I enjoy translating business challenges into clear priorities, scalable solutions, and outcomes that make a difference."
     ],
-    "editHint": "Tip: click the paragraphs to edit their text directly in your browser.",
+    "editHint": ".",
     "pillars": [
       {
         "title": "01 / Product & Project Management",
@@ -154,7 +154,7 @@ const CV_DATA = {
   "skills": {
     "eyebrow": "CAPABILITIES",
     "heading": "My Technical & Strategic Toolkit",
-    "intro": "Select a discipline to explore relevant skills. Adjust the labels and indicators to reflect your current strengths.",
+    "intro": "",
     "editHint": "",
     "categories": {
       "product": {
