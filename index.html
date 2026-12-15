@@ -281,7 +281,13 @@ function renderSite(data) {
         <article class="experience${item.defaultOpen ? " open" : ""}">
           <div class="exp-top">
             <div class="company">
-              <div class="logo">${escapeHtml(item.logo)}</div>
+             <div class="logo">
+                  ${
+                    item.logo
+                      ? `<img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.company)} logo">`
+                      : escapeHtml(item.initials || "")
+                  }
+              </div>
               <div>
                 <h3>${escapeHtml(item.company)}</h3>
                 <div class="role">${escapeHtml(item.role)}</div>
