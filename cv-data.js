@@ -28,7 +28,7 @@ const CV_DATA = {
       "label": "LinkedIn ↗",
       "url": "https://www.linkedin.com/in/ahmadauf/"
     },
-    "editHint": ".",
+    "editHint": "",
     "profile": {
       "imageUrl": "/Resume/profile.jpeg",
       "placeholderTitle": "Add your profile photo",
@@ -45,7 +45,7 @@ const CV_DATA = {
       "I am a technology and product professional with experience across product development, test automation, RPA, and digital transformation in sectors including telecommunications, insurance, healthcare, and the public sector.",
       "My approach combines structured problem-solving, stakeholder collaboration, and a practical understanding of technology. I enjoy translating business challenges into clear priorities, scalable solutions, and outcomes that make a difference."
     ],
-    "editHint": ".",
+    "editHint": "",
     "pillars": [
       {
         "title": "01 / Product & Project Management",
@@ -306,28 +306,28 @@ const CV_DATA = {
   "projects": {
     "eyebrow": "SELECTED WORK",
     "heading": "Ideas Turned Into Solutions",
-    "intro": "Showcase selected projects, the challenge behind each one, and the impact of the solution.",
+    "intro": "",
     "items": [
       {
         "category": "AUTOMATION",
         "title": "Customer Care RPA",
         "summary": "Automating repetitive service workflows to improve operational efficiency.",
-        "details": "Challenge: [Describe the business problem]. Solution: [Explain your approach, tools, and role]. Impact: [Add verified metrics or outcomes].",
-        "imageUrl": ""
+        "details": "Challenge: Manual processes increased workload.\nSolution: Automated workflows using UiPath.\nImpact: Improved operational efficiency.",
+        "imageUrl": "/Resume/3.jpeg"
       },
       {
         "category": "DIGITAL PRODUCT",
         "title": "AR / Connected Experience",
         "summary": "Exploring augmented-reality experiences and connected-device use cases.",
-        "details": "Challenge: [Describe the user need]. Solution: [Explain the concept, technology, and your contribution]. Impact: [Add adoption, engagement, or delivery results].",
-        "imageUrl": ""
+        "details": "Challenge: Traditional customer experiences offered limited opportunities for interactive engagement with digital content and connected devices.\n\nSolution: Contributed to developing augmented reality (AR) experiences using Unity and NReal smart glasses, exploring connected-device use cases and immersive interactions. Helped translate product concepts into interactive prototypes and explore their practical applications.\n\nImpact: Demonstrated the potential of AR technology to create more immersive user experiences, validate innovative product concepts, and explore new digital engagement opportunities.",
+        "imageUrl": "/Resume/2.jpeg"
       },
       {
         "category": "QUALITY ENGINEERING",
         "title": "Enterprise Test Automation",
         "summary": "Building reusable automation approaches for complex enterprise applications.",
-        "details": "Challenge: [Describe the testing bottleneck]. Solution: [Explain framework, tools, and your role]. Impact: [Add verified time, coverage, or productivity improvements].",
-        "imageUrl": ""
+        "details": "Challenge: Complex enterprise applications required extensive manual testing and repetitive regression cycles, creating testing bottlenecks and limiting overall efficiency.\n\nSolution: Built and maintained reusable test automation frameworks for a major DACH insurance client using Selenium and VBScript. Automated regression workflows across web and enterprise applications. Co-developed a Java and JavaFX-based testing tool that enabled non-technical testers to create and execute automated tests.\n\nImpact: Reduced repetitive manual testing effort, improved test reusability and consistency, and expanded automation accessibility across the testing team.",
+        "imageUrl": "/Resume/1.jpeg"
       }
     ]
   },
