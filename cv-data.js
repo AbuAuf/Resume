@@ -21,7 +21,7 @@ const CV_DATA = {
     },
     "cvDownload": {
       "label": "Download CV ↓",
-      "url": "/Resume/AhmadAbuAuf_das_dn.pdf",
+      "url": "/Resume/assets/AhmadAbuAuf_ean_en.pdf",
       "alertWhenEmpty": "Replace cvDownload.url in cv-data.js with your CV PDF file path."
     },
     "linkedin": {
@@ -30,7 +30,7 @@ const CV_DATA = {
     },
     "editHint": "",
     "profile": {
-      "imageUrl": "/Resume/profile.jpeg",
+      "imageUrl": "/Resume/assets/profile.jpeg",
       "placeholderTitle": "Add your profile photo",
       "placeholderSubtitle": "Recommended: portrait image",
       "uploadLabel": "Upload image",
@@ -70,7 +70,7 @@ const CV_DATA = {
     "intro": "A selection of roles and contributions. Expand each entry to explore responsibilities and achievements.",
     "items": [
       {
-        "logo": "/Resume/expleo.jpeg",
+        "logo": "/Resume/assets/expleo.jpeg",
         "company": "Expleo Group",
         "role": "Senior Test Automation Engineer",
         "meta": "Cologne, Germany • Aug 2022 – Sep 2024",
@@ -313,21 +313,21 @@ const CV_DATA = {
         "title": "Customer Care RPA",
         "summary": "Automating repetitive service workflows to improve operational efficiency.",
         "details": "Challenge: Manual processes increased workload.\nSolution: Automated workflows using UiPath.\nImpact: Improved operational efficiency.",
-        "imageUrl": "/Resume/3.jpeg"
+        "imageUrl": "/Resume/assets/3.jpeg"
       },
       {
         "category": "DIGITAL PRODUCT",
         "title": "AR / Connected Experience",
         "summary": "Exploring augmented-reality experiences and connected-device use cases.",
         "details": "Challenge: Traditional customer experiences offered limited opportunities for interactive engagement with digital content and connected devices.\n\nSolution: Contributed to developing augmented reality (AR) experiences using Unity and NReal smart glasses, exploring connected-device use cases and immersive interactions. Helped translate product concepts into interactive prototypes and explore their practical applications.\n\nImpact: Demonstrated the potential of AR technology to create more immersive user experiences, validate innovative product concepts, and explore new digital engagement opportunities.",
-        "imageUrl": "/Resume/2.jpeg"
+        "imageUrl": "/Resume/assets/2.jpeg"
       },
       {
         "category": "QUALITY ENGINEERING",
         "title": "Enterprise Test Automation",
         "summary": "Building reusable automation approaches for complex enterprise applications.",
         "details": "Challenge: Complex enterprise applications required extensive manual testing and repetitive regression cycles, creating testing bottlenecks and limiting overall efficiency.\n\nSolution: Built and maintained reusable test automation frameworks for a major DACH insurance client using Selenium and VBScript. Automated regression workflows across web and enterprise applications. Co-developed a Java and JavaFX-based testing tool that enabled non-technical testers to create and execute automated tests.\n\nImpact: Reduced repetitive manual testing effort, improved test reusability and consistency, and expanded automation accessibility across the testing team.",
-        "imageUrl": "/Resume/1.jpeg"
+        "imageUrl": "/Resume/assets/1.jpeg"
       }
     ]
   },
