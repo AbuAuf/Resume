@@ -1,0 +1,209 @@
+﻿section,path,type,en,de,fr
+site,site.brand,string,PORTFOLIO,PORTFOLIO,PORTFOLIO
+site,site.brandAccent,string,.,.,.
+site,site.pageTitle,string,Ahmad AbuAuf | Product & Technology,Ahmad AbuAuf | Produkt & Technologie,Ahmad AbuAuf | Produit & Technologie
+site,site.metaDescription,string,Professional portfolio and interactive resume,Professionelles Portfolio und interaktiver Lebenslauf,Portfolio professionnel et CV interactif
+site,site.copyrightName,string,Ahmad AbuAuf,Ahmad AbuAuf,Ahmad AbuAuf
+site,site.footerTagline,string,"Designed to communicate clarity, capability, and impact.","Gestaltet für Klarheit, Kompetenz und Wirkung.","Conçu pour refléter clarté, compétence et impact."
+hero,hero.eyebrow,string,PRODUCT • TECHNOLOGY • TRANSFORMATION,PRODUKT • TECHNOLOGIE • TRANSFORMATION,PRODUIT • TECHNOLOGIE • TRANSFORMATION
+hero,hero.headlineLines,list,Building Products. | <em>Transforming</em> | Processes.,Produkte entwickeln. | <em>Prozesse</em> | transformieren.,Créer des Produits. | <em>Transformer</em> | les Processus.
+hero,hero.summary,string,"I connect business needs with technology, turning complex challenges into practical products, automated processes, and measurable outcomes.","Ich verbinde Geschäftsanforderungen mit Technologie und verwandle komplexe Herausforderungen in praxisnahe Produkte, automatisierte Prozesse und messbare Ergebnisse.","Je relie les besoins métiers à la technologie, transformant des défis complexes en produits concrets, processus automatisés et résultats mesurables."
+hero,hero.ctaPrimary.label,string,Contact me ↗,Kontakt ↗,Me contacter ↗
+hero,hero.ctaPrimary.href,string,#contact,#contact,#contact
+hero,hero.cvDownload.label,string,Download CV ↓,Lebenslauf ↓,Télécharger le CV ↓
+hero,hero.cvDownload.url,string,/Resume/assets/AhmadAbuAuf_ean_en.pdf,/Resume/assets/AhmadAbuAuf_ean_de.pdf,/Resume/assets/AhmadAbuAuf_ean_fr.pdf
+hero,hero.cvDownload.alertWhenEmpty,string,Replace cvDownload.url in cv-data.js with your CV PDF file path.,Bitte ersetzen Sie cvDownload.url in cv-data-de.js durch den Pfad Ihrer PDF-Datei.,Veuillez remplacer cvDownload.url dans cv-data-fr.js par le chemin de votre fichier PDF.
+hero,hero.linkedin.label,string,LinkedIn ↗,LinkedIn ↗,LinkedIn ↗
+hero,hero.linkedin.url,string,https://www.linkedin.com/in/ahmadauf/,https://www.linkedin.com/in/ahmadauf/,https://www.linkedin.com/in/ahmadauf/
+hero,hero.editHint,string,,,
+hero,hero.profile.imageUrl,string,/Resume/profile.jpeg,/Resume/profile.jpeg,/Resume/profile.jpeg
+hero,hero.profile.placeholderTitle,string,Add your profile photo,Profilfoto hinzufügen,Ajouter votre photo de profil
+hero,hero.profile.placeholderSubtitle,string,Recommended: portrait image,Empfohlen: Hochformat-Bild,Recommandé : image portrait
+hero,hero.profile.uploadLabel,string,Upload image,Bild hochladen,Importer une image
+hero,hero.profile.badgeText,string,OPEN TO OPPORTUNITIES,OFFEN FÜR NEUE CHANCEN,OUVERT AUX OPPORTUNITÉS
+about,about.eyebrow,string,A LITTLE ABOUT ME,ÜBER MICH,À PROPOS DE MOI
+about,about.heading,string,Beyond the Job Title,Mehr als nur ein Jobtitel,Au-delà de l'intitulé de poste
+about,about.intro,string,"A multidisciplinary technology professional working across product thinking, engineering execution, and business transformation.","Eine multidisziplinäre Technologie-Persönlichkeit an der Schnittstelle von Produktdenken, technischer Umsetzung und digitaler Transformation.","Un professionnel de la technologie pluridisciplinaire évoluant entre vision produit, exécution technique et transformation métier."
+about,about.paragraphs,list,"I am a technology and product professional with experience across product development, test automation, RPA, and digital transformation in sectors including telecommunications, insurance, healthcare, and the public sector. | My approach combines structured problem-solving, stakeholder collaboration, and a practical understanding of technology. I enjoy translating business challenges into clear priorities, scalable solutions, and outcomes that make a difference.","Ich bin Technologie- und Produktexperte mit Erfahrung in Produktentwicklung, Testautomatisierung, RPA und digitaler Transformation in Branchen wie Telekommunikation, Versicherung, Gesundheitswesen und öffentlicher Sektor. | Mein Ansatz verbindet strukturiertes Problemlösen, enge Zusammenarbeit mit Stakeholdern und ein praxisnahes Technologieverständnis. Ich übersetze geschäftliche Herausforderungen gerne in klare Prioritäten, skalierbare Lösungen und messbare Ergebnisse.","Je suis un professionnel de la technologie et du produit avec une expérience en développement produit, automatisation des tests, RPA et transformation digitale dans des secteurs tels que les télécommunications, l'assurance, la santé et le secteur public. | Mon approche combine résolution structurée des problèmes, collaboration avec les parties prenantes et maîtrise pratique de la technologie. J'aime traduire les enjeux métiers en priorités claires, solutions évolutives et résultats concrets."
+about,about.editHint,string,,,
+about,about.pillars[0].title,string,01 / Product & Project Management,01 / Produkt- & Projektmanagement,01 / Gestion de Produit & Projet
+about,about.pillars[0].subtitle,string,From requirements to outcomes.,Von Anforderungen zu Ergebnissen.,Des besoins aux résultats.
+about,about.pillars[0].detail,string,"Bringing structure to ambiguity: clarifying needs, prioritizing backlogs, aligning stakeholders, and guiding delivery.","Struktur in Unklarheit bringen: Bedürfnisse klären, Backlogs priorisieren, Stakeholder abstimmen und die Umsetzung steuern.","Apporter de la structure face à l'ambiguïté : clarifier les besoins, prioriser les backlogs, aligner les parties prenantes et guider la livraison."
+about,about.pillars[1].title,string,02 / Automation & Engineering,02 / Automatisierung & Engineering,02 / Automatisation & Ingénierie
+about,about.pillars[1].subtitle,string,Building quality into delivery.,Qualität direkt in die Auslieferung integrieren.,Intégrer la qualité dans chaque livraison.
+about,about.pillars[1].detail,string,"Designing reliable automation approaches, improving test coverage, and connecting engineering practices to delivery quality.","Zuverlässige Automatisierungsansätze entwickeln, Testabdeckung erhöhen und Engineering-Praktiken mit Lieferqualität verbinden.","Concevoir des approches d'automatisation fiables, améliorer la couverture de tests et relier les pratiques d'ingénierie à la qualité de livraison."
+about,about.pillars[2].title,string,03 / Digital Transformation,03 / Digitale Transformation,03 / Transformation Digitale
+about,about.pillars[2].subtitle,string,Making change practical.,Wandel praxisnah gestalten.,Rendre le changement concret.
+about,about.pillars[2].detail,string,"Identifying opportunities to simplify operations through RPA, low-code platforms, emerging technologies, and process redesign.","Potenziale zur Prozessvereinfachung durch RPA, Low-Code-Plattformen, neue Technologien und Prozessneugestaltung identifizieren.","Identifier les opportunités de simplification des opérations grâce à la RPA, aux plateformes low-code, aux technologies émergentes et à la refonte des processus."
+experience,experience.eyebrow,string,CAREER JOURNEY,BERUFLICHER WERDEGANG,PARCOURS PROFESSIONNEL
+experience,experience.heading,string,Where I’ve Made an Impact,Wo ich Wirkung erzielt habe,Là où j'ai eu un impact
+experience,experience.intro,string,A selection of roles and contributions. Expand each entry to explore responsibilities and achievements.,"Eine Auswahl meiner Stationen und Beiträge. Klappen Sie die Einträge aus, um Aufgaben und Erfolge zu sehen.",Une sélection de postes et de contributions. Dépliez chaque entrée pour découvrir les responsabilités et réalisations.
+experience,experience.items[0].logo,string,/Resume/assets/expleo.jpeg,/Resume/assets/expleo.jpeg,/Resume/assets/expleo.jpeg
+experience,experience.items[0].company,string,Expleo Group,Expleo Group,Expleo Group
+experience,experience.items[0].role,string,Senior Test Automation Engineer,Senior Test Automation Engineer,Ingénieur Senior en Automatisation des Tests
+experience,experience.items[0].meta,string,"Cologne, Germany • Aug 2022 – Sep 2024","Köln, Deutschland • Aug. 2022 – Sep. 2024","Cologne, Allemagne • Août 2022 – Sept. 2024"
+experience,experience.items[0].defaultOpen,boolean,true,true,true
+experience,experience.items[0].summary,string,Supported quality engineering and automation initiatives across enterprise environments and multiple business domains.,Unterstützung von Quality-Engineering- und Automatisierungsinitiativen in Unternehmensumgebungen und verschiedenen Fachbereichen.,Accompagnement d'initiatives d'ingénierie qualité et d'automatisation au sein d'environnements d'entreprise et de multiples domaines métiers.
+experience,experience.items[0].bullets,list,"Designed and maintained automated test solutions for web, desktop, SAP, and database applications. | Worked with cross-functional teams to improve test strategy, delivery confidence, and release quality. | Applied automation frameworks and tools including Selenium, Playwright, Cypress, UFT, Tosca, and JavaScript/Java. | Contributed to measurable improvements in testing efficiency and execution time.","Entwurf und Wartung automatisierter Testlösungen für Web-, Desktop-, SAP- und Datenbankanwendungen. | Zusammenarbeit mit funktionsübergreifenden Teams zur Verbesserung von Teststrategie, Liefersicherheit und Release-Qualität. | Einsatz von Frameworks und Tools wie Selenium, Playwright, Cypress, UFT, Tosca sowie JavaScript/Java. | Messbare Verbesserung der Testeffizienz und Reduzierung der Ausführungszeiten.","Conception et maintenance de solutions de tests automatisés pour applications web, desktop, SAP et bases de données. | Collaboration avec des équipes pluridisciplinaires pour améliorer la stratégie de test, la fiabilité et la qualité des livraisons. | Utilisation de frameworks et d'outils tels que Selenium, Playwright, Cypress, UFT, Tosca et JavaScript/Java. | Contribution à des améliorations mesurables de l'efficacité des tests et des temps d'exécution."
+experience,experience.items[0].tags,list,Test Automation | Quality Engineering | Selenium | Playwright | Agile,Testautomatisierung | Quality Engineering | Selenium | Playwright | Agile,Automatisation | Ingénierie Qualité | Selenium | Playwright | Agile
+experience,experience.items[1].logo,string,/Resume/assets/vois.jpeg,/Resume/assets/vois.jpeg,/Resume/assets/vois.jpeg
+experience,experience.items[1].company,string,Vodafone Intelligent Solutions (VOIS),Vodafone Intelligent Solutions (VOIS),Vodafone Intelligent Solutions (VOIS)
+experience,experience.items[1].role,string,Project Manager / RPA & Digital Solutions,Project Manager / RPA & Digital Solutions,Chef de Projet / RPA & Solutions Digitales
+experience,experience.items[1].meta,string,"Cairo, Egypt • Apr 2020 – Jul 2022","Kairo, Ägypten • Apr. 2020 – Jul. 2022","Le Caire, Égypte • Avr. 2020 – Juil. 2022"
+experience,experience.items[1].defaultOpen,boolean,false,false,false
+experience,experience.items[1].summary,string,"Coordinated digital solution initiatives spanning automation, customer care, and emerging technology.","Koordination digitaler Lösungsinitiativen in den Bereichen Automatisierung, Kundenservice und neue Technologien.","Coordination d'initiatives de solutions digitales couvrant l'automatisation, le service client et les technologies émergentes."
+experience,experience.items[1].bullets,list,"Supported delivery of UiPath RPA solutions for customer-care processes. | Worked on digital product concepts involving augmented reality and connected devices. | Collaborated on Power Apps and AI-enabled solutions, requirements, prioritization, and delivery. | Used agile practices and continuous-improvement methods to coordinate stakeholders and teams.","Unterstützung bei der Umsetzung von UiPath-RPA-Lösungen für Kundenservice-Prozesse. | Arbeit an digitalen Produktkonzepten mit Augmented Reality und vernetzten Geräten. | Mitarbeit an Power-Apps- und KI-gestützten Lösungen, Anforderungen, Priorisierung und Umsetzung. | Einsatz agiler Methoden und kontinuierlicher Verbesserung zur Koordination von Stakeholdern und Teams.","Accompagnement du déploiement de solutions RPA UiPath pour les processus de service client. | Contribution à des concepts de produits numériques intégrant la réalité augmentée et les objets connectés. | Collaboration sur des solutions Power Apps et IA : recueil des besoins, priorisation et livraison. | Utilisation des pratiques agiles et d'amélioration continue pour coordonner les équipes et parties prenantes."
+experience,experience.items[1].tags,list,RPA | UiPath | Product Delivery | Power Platform | Scrum,RPA | UiPath | Produktlieferung | Power Platform | Scrum,RPA | UiPath | Livraison Produit | Power Platform | Scrum
+experience,experience.items[2].logo,string,/Resume/assets/expleo.jpeg,/Resume/assets/expleo.jpeg,/Resume/assets/expleo.jpeg
+experience,experience.items[2].company,string,Expleo Group,Expleo Group,Expleo Group
+experience,experience.items[2].role,string,Test Automation Engineer,Test Automation Engineer,Ingénieur en Automatisation des Tests
+experience,experience.items[2].meta,string,"Cairo, Egypt • Dec 2018 – April 2020","Kairo, Ägypten • Dez. 2018 – Apr. 2020","Le Caire, Égypte • Déc. 2018 – Avr. 2020"
+experience,experience.items[2].defaultOpen,boolean,false,false,false
+experience,experience.items[2].summary,string,"Developed and implemented test automation frameworks and tools for a major DACH insurance client, improving testing efficiency and reducing manual effort. Contributed to test strategy, automation development, and Agile delivery across web and enterprise applications.",Entwicklung und Einführung von Testautomatisierungs-Frameworks und -Tools für einen großen Versicherer im DACH-Raum zur Steigerung der Testeffizienz und Reduzierung manueller Aufwände.,"Développement et mise en œuvre de frameworks et d'outils d'automatisation de tests pour un acteur majeur de l'assurance dans la zone DACH, améliorant l'efficacité des tests et réduisant l'effort manuel."
+experience,experience.items[2].bullets,list,"Built automation frameworks for a major DACH-region insurance client using VBScript and Selenium | Automated regression and manual test workflows, improving test efficiency and reducing repetitive manual effort. | Designed, executed, and analyzed test scenarios across web and enterprise application environments. | Co-developed a Java and JavaFX Selenium tool that enabled non-technical testers to create and run automated web application tests. | Contributed to product design, implementation, and Agile delivery within a cross-functional Scrum team.","Aufbau von Automatisierungs-Frameworks für einen großen Versicherer im DACH-Raum mit VBScript und Selenium | Automatisierung von Regressions- und manuellen Testabläufen zur Steigerung der Effizienz und Reduzierung wiederholter manueller Arbeit. | Entwurf, Durchführung und Analyse von Testszenarien in Web- und Unternehmensanwendungen. | Mitentwicklung eines Java- und JavaFX-basierten Selenium-Tools, mit dem auch nicht-technische Tester automatisierte Webtests erstellen und ausführen konnten. | Mitwirkung an Produktdesign, Umsetzung und agiler Auslieferung in einem funktionsübergreifenden Scrum-Team.","Création de frameworks d'automatisation pour un client majeur de l'assurance dans la zone DACH avec VBScript et Selenium | Automatisation des workflows de tests de régression et manuels, améliorant l'efficacité et réduisant les tâches manuelles répétitives. | Conception, exécution et analyse de scénarios de test sur des applications web et d'entreprise. | Co-développement d'un outil Selenium en Java et JavaFX permettant aux testeurs non techniques de créer et exécuter des tests web automatisés. | Contribution à la conception produit, à l'implémentation et à la livraison Agile au sein d'une équipe Scrum pluridisciplinaire."
+experience,experience.items[2].tags,list,Test Automation | Automation Framework Development | Selenium | VBScript | Java | JavaFX | Regression Testing | Manual Testing | Test Case Design | Test Execution | Test Analysis | Web Application Testing | Enterprise Application Testing | Agile Methodology | Scrum | Software Testing | Quality Assurance (QA) | CI/CD | Cross-functional Collaboration | Test Process Optimization | Insurance Domain.,Testautomatisierung | Framework-Entwicklung | Selenium | VBScript | Java | JavaFX | Regressionstests | Agile / Scrum | Qualitätssicherung | Versicherungswesen,Automatisation des Tests | Développement de Framework | Selenium | VBScript | Java | JavaFX | Tests de Régression | Agile / Scrum | Assurance Qualité | Assurance
+skills,skills.eyebrow,string,CAPABILITIES,KOMPETENZEN,COMPÉTENCES
+skills,skills.heading,string,My Technical & Strategic Toolkit,Mein technisches & strategisches Toolkit,Ma boîte à outils technique & stratégique
+skills,skills.intro,string,,,
+skills,skills.editHint,string,,,
+skills,skills.categories.product.tabLabel,string,Product Management,Produktmanagement,Gestion Produit
+skills,skills.categories.product.title,string,Product Management,Produktmanagement,Gestion de Produit
+skills,skills.categories.product.items[0].name,string,Product strategy,Produktstrategie,Stratégie produit
+skills,skills.categories.product.items[0].level,number,75,75,75
+skills,skills.categories.product.items[1].name,string,Roadmap & prioritization,Roadmap & Priorisierung,Roadmap & priorisation
+skills,skills.categories.product.items[1].level,number,80,80,80
+skills,skills.categories.product.items[2].name,string,Requirements & discovery,Anforderungen & Discovery,Besoins & discovery
+skills,skills.categories.product.items[2].level,number,82,82,82
+skills,skills.categories.product.items[3].name,string,Stakeholder management,Stakeholder-Management,Gestion des parties prenantes
+skills,skills.categories.product.items[3].level,number,85,85,85
+skills,skills.categories.project.tabLabel,string,Project & Agile,Projekt & Agile,Projet & Agile
+skills,skills.categories.project.title,string,Project Management & Agile,Projektmanagement & Agile,Gestion de Projet & Agile
+skills,skills.categories.project.items[0].name,string,Agile / Scrum,Agile / Scrum,Agile / Scrum
+skills,skills.categories.project.items[0].level,number,82,82,82
+skills,skills.categories.project.items[1].name,string,Delivery coordination,Lieferkoordination,Coordination de livraison
+skills,skills.categories.project.items[1].level,number,82,82,82
+skills,skills.categories.project.items[2].name,string,Risk & dependency management,Risiko- & Abhängigkeitsmanagement,Gestion des risques & dépendances
+skills,skills.categories.project.items[2].level,number,72,72,72
+skills,skills.categories.project.items[3].name,string,Cross-functional collaboration,Teamübergreifende Zusammenarbeit,Collaboration transversale
+skills,skills.categories.project.items[3].level,number,88,88,88
+skills,skills.categories.test.tabLabel,string,Test Automation,Testautomatisierung,Automatisation Tests
+skills,skills.categories.test.title,string,Test Automation,Testautomatisierung,Automatisation des Tests
+skills,skills.categories.test.items[0].name,string,Selenium + Java,Selenium + Java,Selenium + Java
+skills,skills.categories.test.items[0].level,number,80,80,80
+skills,skills.categories.test.items[1].name,string,UFT + VBScript,UFT + VBScript,UFT + VBScript
+skills,skills.categories.test.items[1].level,number,95,95,95
+skills,skills.categories.test.items[2].name,string,Framework design,Framework-Design,Conception de framework
+skills,skills.categories.test.items[2].level,number,90,90,90
+skills,skills.categories.test.items[3].name,string,Test strategy,Teststrategie,Stratégie de test
+skills,skills.categories.test.items[3].level,number,90,90,90
+skills,skills.categories.test.items[4].name,string,Tosca,Tosca,Tosca
+skills,skills.categories.test.items[4].level,number,80,80,80
+skills,skills.categories.test.items[5].name,string,Cypress,Cypress,Cypress
+skills,skills.categories.test.items[5].level,number,65,65,65
+skills,skills.categories.rpa.tabLabel,string,RPA & Automation,RPA & Automatisierung,RPA & Automatisation
+skills,skills.categories.rpa.title,string,RPA & Intelligent Automation,RPA & Intelligente Automatisierung,RPA & Automatisation Intelligente
+skills,skills.categories.rpa.items[0].name,string,UiPath,UiPath,UiPath
+skills,skills.categories.rpa.items[0].level,number,90,90,90
+skills,skills.categories.rpa.items[1].name,string,Process analysis,Prozessanalyse,Analyse de processus
+skills,skills.categories.rpa.items[1].level,number,90,90,90
+skills,skills.categories.rpa.items[2].name,string,Power Platform,Power Platform,Power Platform
+skills,skills.categories.rpa.items[2].level,number,85,85,85
+skills,skills.categories.rpa.items[3].name,string,Automation opportunity assessment,Potenzialanalyse Automatisierung,Évaluation des opportunités d'automatisation
+skills,skills.categories.rpa.items[3].level,number,90,90,90
+skills,skills.categories.code.tabLabel,string,Programming,Programmierung,Programmation
+skills,skills.categories.code.title,string,Programming & Development,Programmierung & Entwicklung,Programmation & Développement
+skills,skills.categories.code.items[0].name,string,Java,Java,Java
+skills,skills.categories.code.items[0].level,number,75,75,75
+skills,skills.categories.code.items[1].name,string,VBScript,VBScript,VBScript
+skills,skills.categories.code.items[1].level,number,95,95,95
+skills,skills.categories.code.items[2].name,string,JavaScript,JavaScript,JavaScript
+skills,skills.categories.code.items[2].level,number,90,90,90
+skills,skills.categories.code.items[3].name,string,SQL,SQL,SQL
+skills,skills.categories.code.items[3].level,number,75,75,75
+skills,skills.categories.code.items[4].name,string,Python,Python,Python
+skills,skills.categories.code.items[4].level,number,80,80,80
+skills,skills.categories.digital.tabLabel,string,Digital Transformation,Digitale Transformation,Transformation Digitale
+skills,skills.categories.digital.title,string,Digital Transformation,Digitale Transformation,Transformation Digitale
+skills,skills.categories.digital.items[0].name,string,Process improvement,Prozessverbesserung,Amélioration de processus
+skills,skills.categories.digital.items[0].level,number,82,82,82
+skills,skills.categories.digital.items[1].name,string,Business analysis,Business Analyse,Analyse métier
+skills,skills.categories.digital.items[1].level,number,82,82,82
+skills,skills.categories.digital.items[2].name,string,AI-enabled solutions,KI-gestützte Lösungen,Solutions basées sur l'IA
+skills,skills.categories.digital.items[2].level,number,65,65,65
+skills,skills.categories.digital.items[3].name,string,Change & adoption,Change & Adoption,Conduite du changement
+skills,skills.categories.digital.items[3].level,number,72,72,72
+projects,projects.eyebrow,string,SELECTED WORK,AUSGEWÄHLTE ARBEITEN,TRAVAUX SÉLECTIONNÉS
+projects,projects.heading,string,Ideas Turned Into Solutions,Ideen in Lösungen verwandelt,Des idées transformées en solutions
+projects,projects.intro,string,,,
+projects,projects.items[0].category,string,AUTOMATION,AUTOMATISIERUNG,AUTOMATISATION
+projects,projects.items[0].title,string,Customer Care RPA,Kundenservice RPA,RPA Service Client
+projects,projects.items[0].summary,string,Automating repetitive service workflows to improve operational efficiency.,Automatisierung wiederkehrender Service-Workflows zur Steigerung der betrieblichen Effizienz.,Automatisation de flux de travail répétitifs pour améliorer l'efficacité opérationnelle.
+projects,projects.items[0].details,string,"Challenge: Manual processes increased workload.
+Solution: Automated workflows using UiPath.
+Impact: Improved operational efficiency.","Herausforderung: Manuelle Prozesse erhöhten die Arbeitslast.
+Lösung: Automatisierung von Workflows mit UiPath.
+Wirkung: Steigerung der operativen Effizienz.","Défi : Les processus manuels augmentaient la charge de travail.
+Solution : Automatisation des flux avec UiPath.
+Impact : Amélioration de l'efficacité opérationnelle."
+projects,projects.items[0].imageUrl,string,/Resume/assets/3.jpeg,/Resume/assets/3.jpeg,/Resume/assets/3.jpeg
+projects,projects.items[1].category,string,DIGITAL PRODUCT,DIGITALES PRODUKT,PRODUIT DIGITAL
+projects,projects.items[1].title,string,AR / Connected Experience,AR / Vernetztes Erlebnis,RA / Expérience Connectée
+projects,projects.items[1].summary,string,Exploring augmented-reality experiences and connected-device use cases.,Konzeption von Augmented-Reality-Anwendungen und vernetzten Anwendungsfällen.,Exploration d'expériences en réalité augmentée et de cas d'usage d'objets connectés.
+projects,projects.items[1].details,string,"Challenge: Traditional customer experiences offered limited opportunities for interactive engagement with digital content and connected devices.
+
+Solution: Contributed to developing augmented reality (AR) experiences using Unity and NReal smart glasses, exploring connected-device use cases and immersive interactions. Helped translate product concepts into interactive prototypes and explore their practical applications.
+
+Impact: Demonstrated the potential of AR technology to create more immersive user experiences, validate innovative product concepts, and explore new digital engagement opportunities.","Herausforderung: Klassische Kundenerlebnisse boten nur begrenzte interaktive Möglichkeiten mit digitalen Inhalten und vernetzten Geräten.
+
+Lösung: Mitwirkung an der Entwicklung von Augmented-Reality-(AR-)Erlebnissen mit Unity und NReal Smart Glasses zur Erprobung vernetzter Anwendungsfälle und interaktiver Konzepte.
+
+Wirkung: Aufzeigen des Potenzials von AR für immersivere Nutzererlebnisse und neue digitale Interaktionsmöglichkeiten.","Défi : Les parcours clients traditionnels offraient peu d'interactions immersives avec les contenus numériques et objets connectés.
+
+Solution : Contribution au développement d'expériences en réalité augmentée (RA) avec Unity et les lunettes connectées NReal pour explorer des cas d'usage et prototypes interactifs.
+
+Impact : Démonstration du potentiel de la RA pour créer des expériences utilisateur plus immersives et de nouveaux leviers d'engagement."
+projects,projects.items[1].imageUrl,string,/Resume/assets/2.jpeg,/Resume/assets/2.jpeg,/Resume/assets/2.jpeg
+projects,projects.items[2].category,string,QUALITY ENGINEERING,QUALITY ENGINEERING,INGÉNIERIE QUALITÉ
+projects,projects.items[2].title,string,Enterprise Test Automation,Enterprise Testautomatisierung,Automatisation de Tests Entreprise
+projects,projects.items[2].summary,string,Building reusable automation approaches for complex enterprise applications.,Aufbau wiederverwendbarer Automatisierungsansätze für komplexe Unternehmensanwendungen.,Développement d'approches d'automatisation réutilisables pour des applications complexes.
+projects,projects.items[2].details,string,"Challenge: Complex enterprise applications required extensive manual testing and repetitive regression cycles, creating testing bottlenecks and limiting overall efficiency.
+
+Solution: Built and maintained reusable test automation frameworks for a major DACH insurance client using Selenium and VBScript. Automated regression workflows across web and enterprise applications. Co-developed a Java and JavaFX-based testing tool that enabled non-technical testers to create and execute automated tests.
+
+Impact: Reduced repetitive manual testing effort, improved test reusability and consistency, and expanded automation accessibility across the testing team.","Herausforderung: Komplexe Unternehmensanwendungen erforderten umfangreiche manuelle Tests und wiederholte Regressionen.
+
+Lösung: Aufbau und Pflege wiederverwendbarer Testautomatisierungs-Frameworks für einen großen DACH-Versicherer mit Selenium und VBScript sowie Mitentwicklung eines Java-/JavaFX-Tools für nicht-technische Tester.
+
+Wirkung: Reduzierung manueller Testaufwände, höhere Wiederverwendbarkeit und breitere Zugänglichkeit der Automatisierung im Team.","Défi : Les applications d'entreprise complexes nécessitaient de nombreux tests manuels et cycles de régression répétitifs.
+
+Solution : Création et maintenance de frameworks réutilisables pour un client majeur de l'assurance dans la zone DACH avec Selenium et VBScript, ainsi que le co-développement d'un outil Java/JavaFX pour les testeurs non techniques.
+
+Impact : Réduction des tests manuels répétitifs, meilleure réutilisabilité et accès facilité à l'automatisation pour l'équipe."
+projects,projects.items[2].imageUrl,string,/Resume/assets/1.jpeg,/Resume/assets/1.jpeg,/Resume/assets/1.jpeg
+education,education.eyebrow,string,FOUNDATION & GROWTH,GRUNDLAGE & WEITERENTWICKLUNG,FONDATIONS & ÉVOLUTION
+education,education.heading,string,Education & Development,Ausbildung & Entwicklung,Formation & Développement
+education,education.intro,string,Academic foundations and ongoing learning that support a broader technology and business perspective.,Akademische Grundlagen und kontinuierliches Lernen für eine breite Technologie- und Geschäftsperspektive.,Parcours académique et apprentissage continu soutenant une vision globale de la technologie et du business.
+education,education.items[0].title,string,MBA — In Progress,MBA — Laufend,MBA — En cours
+education,education.items[0].subtitle,string,"Arab Academy for Banking, Management and Financial Studies • March 2028","Arab Academy for Banking, Management and Financial Studies • März 2028","Arab Academy for Banking, Management and Financial Studies • Mars 2028"
+education,education.items[1].title,string,Diplome in Psychological Counseling and Disorders,Diplom in psychologischer Beratung und Störungen,Diplôme en conseil psychologique et troubles
+education,education.items[1].subtitle,string,Ain Shams University • 2026,Ain Shams University • 2026,Ain Shams University • 2026
+education,education.items[2].title,string,Bachelor’s Degree — Telecommunications Engineering,Bachelor — Telekommunikationstechnik,Licence / Bachelor — Ingénierie des Télécommunications
+education,education.items[2].subtitle,string,Shorouk Academy • 2018,Shorouk Academy • 2018,Shorouk Academy • 2018
+contact,contact.eyebrow,string,LET’S CONNECT,KONTAKT,RESTONS EN CONTACT
+contact,contact.heading,string,Have a challenge in mind?,Eine Herausforderung im Kopf?,Un défi en tête ?
+contact,contact.intro,string,"I’m interested in opportunities where technology, people, and business outcomes come together.","Ich interessiere mich für Aufgaben, bei denen Technologie, Menschen und Geschäftsergebnisse zusammenkommen.","Je m'intéresse aux opportunités où la technologie, l'humain et les résultats métiers se rencontrent."
+contact,contact.pitch,string,"Whether you’re building a product, improving a process, or exploring automation, I’d be glad to connect and exchange ideas.","Ob Sie ein Produkt entwickeln, einen Prozess verbessern oder Automatisierung erkunden möchten – ich freue mich auf den Austausch.","Que vous construisiez un produit, amélioriez un processus ou exploriez l'automatisation, je serais ravi d'échanger avec vous."
+contact,contact.primaryCta.label,string,Email me ↗,E-Mail senden ↗,M'envoyer un e-mail ↗
+contact,contact.primaryCta.email,string,your.email@example.com,ahmad.abuauf@gmail.com,ahmad.abuauf@gmail.com
+contact,contact.secondaryCta.label,string,Connect on LinkedIn,Auf LinkedIn vernetzen,Me rejoindre sur LinkedIn
+contact,contact.secondaryCta.url,string,https://www.linkedin.com/,https://www.linkedin.com/in/ahmadauf/,https://www.linkedin.com/in/ahmadauf/
+contact,contact.cardEyebrow,string,CONTACT DETAILS,KONTAKTDATEN,COORDONNÉES
+contact,contact.links[0].label,string,ahmad.abuauf@gmail.com,ahmad.abuauf@gmail.com,ahmad.abuauf@gmail.com
+contact,contact.links[0].href,string,mailto:ahmad.abuauf@gmail.com,mailto:ahmad.abuauf@gmail.com,mailto:ahmad.abuauf@gmail.com
+contact,contact.links[1].label,string,https://www.linkedin.com/in/ahmadauf/,https://www.linkedin.com/in/ahmadauf/,https://www.linkedin.com/in/ahmadauf/
+contact,contact.links[1].href,string,https://www.linkedin.com/,https://www.linkedin.com/in/ahmadauf/,https://www.linkedin.com/in/ahmadauf/
+contact,contact.links[2].label,string,https://abuauf.github.io/,https://abuauf.github.io/,https://abuauf.github.io/
+contact,contact.links[2].href,string,https://github.com/,https://abuauf.github.io/,https://abuauf.github.io/
+contact,contact.links[3].label,string,"Cologne, Germany","Köln, Deutschland","Cologne, Allemagne"
+contact,contact.links[3].href,null,,,
+contact,contact.editHint,string,Replace sample links and contact details before publishing.,,
