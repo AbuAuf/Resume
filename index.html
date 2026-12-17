@@ -179,8 +179,6 @@
 </footer>
 
 <script src="cv-data.js"></script>
-<script src="cv-data-de.js"></script>
-<script src="cv-data-fr.js"></script>
 <script>
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -473,15 +471,14 @@ $("#profileUpload").addEventListener("change", (e) => {
   reader.readAsDataURL(file);
 });
 
-// Language switching
-const LANGUAGES = {
-  en: typeof CV_DATA !== "undefined" ? CV_DATA : null,
-  de: typeof CV_DATA_DE !== "undefined" ? CV_DATA_DE : null,
-  fr: typeof CV_DATA_FR !== "undefined" ? CV_DATA_FR : null,
-};
-
+// Language switching backed by cv-data.csv
 function applyLanguage(lang) {
-  const chosen = LANGUAGES[lang] || LANGUAGES.en;
+  const langs = window.CV_LANGUAGES || {
+    en: window.CV_DATA,
+    de: window.CV_DATA_DE,
+    fr: window.CV_DATA_FR,
+  };
+  const chosen = langs[lang] || langs.en;
   if (!chosen) return;
   document.documentElement.lang = lang;
   localStorage.setItem("cv_language", lang);
@@ -495,8 +492,15 @@ $$(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
 });
 
-const savedLang = localStorage.getItem("cv_language") || "en";
-applyLanguage(savedLang);
+if (typeof window.loadCVFromCSV === "function") {
+  window.loadCVFromCSV("cv-data.csv").then(() => {
+    const savedLang = localStorage.getItem("cv_language") || "en";
+    applyLanguage(savedLang);
+  });
+} else {
+  const savedLang = localStorage.getItem("cv_language") || "en";
+  applyLanguage(savedLang);
+}
 
 // Navigation & scroll reveal
 $("#menuBtn").addEventListener("click", () => $("#navlinks").classList.toggle("show"));
