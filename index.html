@@ -6,6 +6,13 @@
 <meta name="description" id="metaDescription" content="Professional portfolio and interactive resume">
 <title id="pageTitle">Portfolio</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+.header-right{display:flex;align-items:center;gap:14px}
+.lang-switch{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang-btn{background:transparent;border:0;color:#bdc8d8;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;transition:.2s}
+.lang-btn:hover{color:var(--white)}
+.lang-btn.active{background:var(--accent);color:#09201f}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -19,7 +26,14 @@
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      </div>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    </div>
   </div>
 </header>
 
@@ -165,6 +179,8 @@
 </footer>
 
 <script src="cv-data.js"></script>
+<script src="cv-data-de.js"></script>
+<script src="cv-data-fr.js"></script>
 <script>
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -175,7 +191,12 @@ const escapeHtml = (str) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+let currentData = typeof CV_DATA !== "undefined" ? CV_DATA : null;
+
 function renderSite(data) {
+  if (!data) return;
+  currentData = data;
+
   document.title = data.site.pageTitle;
   $("#metaDescription").setAttribute("content", data.site.metaDescription);
   $("#brandLogo").innerHTML = `${escapeHtml(data.site.brand)}<span>${escapeHtml(data.site.brandAccent)}</span>`;
@@ -199,10 +220,6 @@ function renderSite(data) {
     cvLink.setAttribute("download", "");
   } else {
     cvLink.href = "#";
-    cvLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      alert(data.hero.cvDownload.alertWhenEmpty);
-    });
   }
 
   const heroLinkedin = $("#heroLinkedin");
@@ -221,18 +238,9 @@ function renderSite(data) {
   if (data.hero.profile.imageUrl) {
     profileImg.src = data.hero.profile.imageUrl;
     profileBox.classList.add("has-image");
+  } else {
+    profileBox.classList.remove("has-image");
   }
-
-  $("#profileUpload").addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      profileImg.src = ev.target.result;
-      profileBox.classList.add("has-image");
-    };
-    reader.readAsDataURL(file);
-  });
 
   // About
   $("#aboutEyebrow").textContent = data.about.eyebrow;
@@ -241,7 +249,7 @@ function renderSite(data) {
   $("#aboutText").innerHTML =
     data.about.paragraphs
       .map((p) => `<p contenteditable="true">${escapeHtml(p)}</p>`)
-      .join("") + `<p class="edit-hint">${escapeHtml(data.about.editHint)}</p>`;
+      .join("") + (data.about.editHint ? `<p class="edit-hint">${escapeHtml(data.about.editHint)}</p>` : "");
 
   const tilesContainer = $("#aboutTiles");
   const tileDetail = $("#tileDetail");
@@ -272,7 +280,7 @@ function renderSite(data) {
   timeline.innerHTML = data.experience.items
     .map((item) => {
       const bulletsHtml = item.bullets
-        .map((b) => `<li>${escapeHtml(b)}</li>`)
+        .map((b) => `<li>${escapeHtml(b.replace(/^•\s*/, ""))}</li>`)
         .join("");
       const tagsHtml = item.tags?.length
         ? `<div class="taglist">${item.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div>`
@@ -281,12 +289,12 @@ function renderSite(data) {
         <article class="experience${item.defaultOpen ? " open" : ""}">
           <div class="exp-top">
             <div class="company">
-             <div class="logo">
-                  ${
-                    item.logo
-                      ? `<img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.company)} logo">`
-                      : escapeHtml(item.initials || "")
-                  }
+              <div class="logo">
+                ${
+                  item.logo
+                    ? `<img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.company)} logo">`
+                    : escapeHtml(item.initials || "")
+                }
               </div>
               <div>
                 <h3>${escapeHtml(item.company)}</h3>
@@ -376,7 +384,7 @@ function renderSite(data) {
             <h3>${escapeHtml(proj.title)}</h3>
             <p>${escapeHtml(proj.summary)}</p>
             <button class="more" type="button">Explore project +</button>
-            <div class="project-more">${escapeHtml(proj.details)}</div>
+            <div class="project-more" style="white-space:pre-line">${escapeHtml(proj.details)}</div>
           </div>
         </article>`;
     })
@@ -444,7 +452,51 @@ function renderSite(data) {
   $("#contactEditHint").textContent = data.contact.editHint;
 }
 
-renderSite(CV_DATA);
+// One-time listeners for uploads & CV empty alert
+$("#cvLink").addEventListener("click", (e) => {
+  if (!currentData?.hero?.cvDownload?.url) {
+    e.preventDefault();
+    if (currentData?.hero?.cvDownload?.alertWhenEmpty) {
+      alert(currentData.hero.cvDownload.alertWhenEmpty);
+    }
+  }
+});
+
+$("#profileUpload").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    $("#profileImg").src = ev.target.result;
+    $("#profileBox").classList.add("has-image");
+  };
+  reader.readAsDataURL(file);
+});
+
+// Language switching
+const LANGUAGES = {
+  en: typeof CV_DATA !== "undefined" ? CV_DATA : null,
+  de: typeof CV_DATA_DE !== "undefined" ? CV_DATA_DE : null,
+  fr: typeof CV_DATA_FR !== "undefined" ? CV_DATA_FR : null,
+};
+
+function applyLanguage(lang) {
+  const chosen = LANGUAGES[lang] || LANGUAGES.en;
+  if (!chosen) return;
+  document.documentElement.lang = lang;
+  localStorage.setItem("cv_language", lang);
+  $$(".lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+  renderSite(chosen);
+}
+
+$$(".lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+});
+
+const savedLang = localStorage.getItem("cv_language") || "en";
+applyLanguage(savedLang);
 
 // Navigation & scroll reveal
 $("#menuBtn").addEventListener("click", () => $("#navlinks").classList.toggle("show"));
