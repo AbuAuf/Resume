@@ -16,7 +16,7 @@ hero,hero.cvDownload.alertWhenEmpty,string,Replace cvDownload.url in cv-data.js 
 hero,hero.linkedin.label,string,LinkedIn ↗,LinkedIn ↗,LinkedIn ↗
 hero,hero.linkedin.url,string,https://www.linkedin.com/in/ahmadauf/,https://www.linkedin.com/in/ahmadauf/,https://www.linkedin.com/in/ahmadauf/
 hero,hero.editHint,string,,,
-hero,hero.profile.imageUrl,string,/Resume/profile.jpeg,/Resume/profile.jpeg,/Resume/assets/profile.jpeg
+hero,hero.profile.imageUrl,string,/Resume/assets/profile.jpeg,/Resume/assets/profile.jpeg,/Resume/assets/profile.jpeg
 hero,hero.profile.placeholderTitle,string,Add your profile photo,Profilfoto hinzufügen,Ajouter votre photo de profil
 hero,hero.profile.placeholderSubtitle,string,Recommended: portrait image,Empfohlen: Hochformat-Bild,Recommandé : image portrait
 hero,hero.profile.uploadLabel,string,Upload image,Bild hochladen,Importer une image
