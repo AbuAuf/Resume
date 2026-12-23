@@ -32,7 +32,7 @@ const FALLBACK_CV_DATA = {
     },
     "editHint": "",
     "profile": {
-      "imageUrl": "/Resume/profile.jpeg",
+      "imageUrl": "/Resume/assets/profile.jpeg",
       "placeholderTitle": "Add your profile photo",
       "placeholderSubtitle": "Recommended: portrait image",
       "uploadLabel": "Upload image",
