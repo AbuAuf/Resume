@@ -118,18 +118,41 @@
     </div>
   </section>
 
-  <section class="section dark" id="projects" style="padding-top:20px">
-    <div class="container reveal">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow" id="projectsEyebrow"></div>
-          <h2 id="projectsHeading"></h2>
-        </div>
-        <p class="section-intro" id="projectsIntro"></p>
+<section class="section dark" id="projects" style="padding-top:20px">
+  <div class="container reveal">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" id="projectsEyebrow"></div>
+        <h2 id="projectsHeading"></h2>
       </div>
-      <div class="projects" id="projectsGrid"></div>
+      <p class="section-intro" id="projectsIntro"></p>
     </div>
-  </section>
+
+    <div class="projects-carousel">
+      <button
+        class="carousel-arrow prev"
+        id="projectsPrev"
+        type="button"
+        aria-label="Previous projects"
+      >&#10094;</button>
+
+      <div
+        class="projects"
+        id="projectsGrid"
+        role="region"
+        aria-label="Projects carousel"
+        tabindex="0"
+      ></div>
+
+      <button
+        class="carousel-arrow next"
+        id="projectsNext"
+        type="button"
+        aria-label="Next projects"
+      >&#10095;</button>
+    </div>
+  </div>
+</section>
 
   <section class="section light" id="education">
     <div class="container reveal">
