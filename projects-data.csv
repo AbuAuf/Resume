@@ -1,0 +1,39 @@
+section,path,type,en,de,fr
+projects,projects.eyebrow,string,SELECTED WORK,AUSGEWÄHLTE ARBEITEN,TRAVAUX SÉLECTIONNÉS
+projects,projects.heading,string,Ideas Turned Into Solutions,Ideen in Lösungen verwandelt,Des idées transformées en solutions
+projects,projects.intro,string,,,
+projects,projects.items[0].category,string,AUTOMATION,AUTOMATISIERUNG,AUTOMATISATION
+projects,projects.items[0].title,string,Customer Care RPA,Kundenservice RPA,RPA Service Client
+projects,projects.items[0].summary,string,Automating repetitive service workflows to improve operational efficiency.,Automatisierung wiederkehrender Service-Workflows zur Steigerung der betrieblichen Effizienz.,Automatisation de flux de travail répétitifs pour améliorer l'efficacité opérationnelle.
+projects,projects.items[0].details,string,"Challenge: Manual processes increased workload.
+Solution: Automated workflows using UiPath.
+Impact: Improved operational efficiency.","Herausforderung: Manuelle Prozesse erhöhten die Arbeitslast.
+Lösung: Automatisierung von Workflows mit UiPath.
+Wirkung: Steigerung der operativen Effizienz.","Défi : Les processus manuels augmentaient la charge de travail.
+Solution : Automatisation des flux avec UiPath.
+Impact : Amélioration de l'efficacité opérationnelle."
+projects,projects.items[0].imageUrl,string,/Resume/assets/3.jpeg,/Resume/assets/3.jpeg,/Resume/assets/3.jpeg
+projects,projects.items[1].category,string,DIGITAL PRODUCT,DIGITALES PRODUKT,PRODUIT DIGITAL
+projects,projects.items[1].title,string,AR / Connected Experience,AR / Vernetztes Erlebnis,RA / Expérience Connectée
+projects,projects.items[1].summary,string,Exploring augmented-reality experiences and connected-device use cases.,Konzeption von Augmented-Reality-Anwendungen und vernetzten Anwendungsfällen.,Exploration d'expériences en réalité augmentée et de cas d'usage d'objets connectés.
+projects,projects.items[1].details,string,"Challenge: Traditional customer experiences offered limited opportunities for interactive engagement with digital content and connected devices.
+Solution: Contributed to developing augmented reality (AR) experiences using Unity and NReal smart glasses, exploring connected-device use cases and immersive interactions. Helped translate product concepts into interactive prototypes and explore their practical applications.
+Impact: Demonstrated the potential of AR technology to create more immersive user experiences, validate innovative product concepts, and explore new digital engagement opportunities.","Herausforderung: Klassische Kundenerlebnisse boten nur begrenzte interaktive Möglichkeiten mit digitalen Inhalten und vernetzten Geräten.
+Lösung: Mitwirkung an der Entwicklung von Augmented-Reality-(AR-)Erlebnissen mit Unity und NReal Smart Glasses zur Erprobung vernetzter Anwendungsfälle und interaktiver Konzepte.
+Wirkung: Aufzeigen des Potenzials von AR für immersivere Nutzererlebnisse und neue digitale Interaktionsmöglichkeiten.","Défi : Les parcours clients traditionnels offraient peu d'interactions immersives avec les contenus numériques et objets connectés.
+Solution : Contribution au développement d'expériences en réalité augmentée (RA) avec Unity et les lunettes connectées NReal pour explorer des cas d'usage et prototypes interactifs.
+Impact : Démonstration du potentiel de la RA pour créer des expériences utilisateur plus immersives et de nouveaux leviers d'engagement."
+projects,projects.items[1].imageUrl,string,/Resume/assets/2.jpeg,/Resume/assets/2.jpeg,/Resume/assets/2.jpeg
+projects,projects.items[2].category,string,QUALITY ENGINEERING,QUALITY ENGINEERING,INGÉNIERIE QUALITÉ
+projects,projects.items[2].title,string,Enterprise Test Automation,Enterprise Testautomatisierung,Automatisation de Tests Entreprise
+projects,projects.items[2].summary,string,Building reusable automation approaches for complex enterprise applications.,Aufbau wiederverwendbarer Automatisierungsansätze für komplexe Unternehmensanwendungen.,Développement d'approches d'automatisation réutilisables pour des applications complexes.
+projects,projects.items[2].details,string,"Challenge: Complex enterprise applications required extensive manual testing and repetitive regression cycles, creating testing bottlenecks and limiting overall efficiency.
+Solution: Built and maintained reusable test automation frameworks for a major DACH insurance client using Selenium and VBScript. Automated regression workflows across web and enterprise applications. Co-developed a Java and JavaFX-based testing tool that enabled non-technical testers to create and execute automated tests.
+Impact: Reduced repetitive manual testing effort, improved test reusability and consistency, and expanded automation accessibility across the testing team.","Herausforderung: Komplexe Unternehmensanwendungen erforderten umfangreiche manuelle Tests und wiederholte Regressionen.
+Lösung: Aufbau und Pflege wiederverwendbarer Testautomatisierungs-Frameworks für einen großen DACH-Versicherer mit Selenium und VBScript sowie Mitentwicklung eines Java-/JavaFX-Tools für nicht-technische Tester.
+Wirkung: Reduzierung manueller Testaufwände, höhere Wiederverwendbarkeit und breitere Zugänglichkeit der Automatisierung im Team.","Défi : Les applications d'entreprise complexes nécessitaient de nombreux tests manuels et cycles de régression répétitifs.
+Solution : Création et maintenance de frameworks réutilisables pour un client majeur de l'assurance dans la zone DACH avec Selenium et VBScript, ainsi que le co-développement d'un outil Java/JavaFX pour les testeurs non techniques.
+Impact : Réduction des tests manuels répétitifs, meilleure réutilisabilité et accès facilité à l'automatisation pour l'équipe."
+projects,projects.items[2].imageUrl,string,/Resume/assets/1.jpeg,/Resume/assets/1.jpeg,/Resume/assets/1.jpeg
+projects,projects.detailsLabel,string,Project details,Projektdetails,Détails du projet
+projects,projects.pageIntro,string,"A closer look at selected projects, their challenges, and the outcomes they were designed to support.","Ein genauerer Blick auf ausgewählte Projekte, ihre Herausforderungen und die angestrebten Ergebnisse.","Découvrez les projets sélectionnés, leurs défis et les résultats qu’ils visaient à soutenir."
