@@ -1,0 +1,8 @@
+section,path,type,en,de,fr
+news,news.eyebrow,string,NEWS & UPDATES,NEUIGKEITEN & UPDATES,ACTUALITÉS & MISES À JOUR
+news,news.heading,string,News & Insights,Neuigkeiten & Einblicke,Actualités & perspectives
+news,news.intro,string,"Updates and perspectives on product, technology, automation, and digital transformation.","Neuigkeiten und Einblicke zu Produkt, Technologie, Automatisierung und digitaler Transformation.","Actualités et réflexions sur les produits, la technologie, l’automatisation et la transformation numérique."
+news,news.emptyState,string,No updates have been published yet. Please check back soon.,Es wurden noch keine Updates veröffentlicht. Schauen Sie bald wieder vorbei.,Aucune actualité n’a encore été publiée. Revenez bientôt.
+news,news.items[0].category,string,EDITABLE SAMPLE,BEARBEITBARES BEISPIEL,EXEMPLE MODIFIABLE
+news,news.items[0].headline,string,Sample update: Building quality into delivery,Beispiel-Update: Qualität in die Umsetzung integrieren,Exemple de mise à jour : intégrer la qualité à la livraison
+news,news.items[0].summary,string,"Editable sample based on portfolio experience with test automation across web, desktop, SAP, and database applications.","Bearbeitbares Beispiel basierend auf der Erfahrung mit Testautomatisierung für Web-, Desktop-, SAP- und Datenbankanwendungen.","Exemple modifiable basé sur l’expérience en automatisation des tests pour des applications web, desktop, SAP et des bases de données."
