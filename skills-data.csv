@@ -1,0 +1,72 @@
+section,path,type,en,de,fr
+skills,skills.eyebrow,string,CAPABILITIES,KOMPETENZEN,COMPÉTENCES
+skills,skills.heading,string,My Technical & Strategic Toolkit,Mein technisches & strategisches Toolkit,Ma boîte à outils technique & stratégique
+skills,skills.intro,string,,,
+skills,skills.editHint,string,,,
+skills,skills.categories.product.tabLabel,string,Product Management,Produktmanagement,Gestion Produit
+skills,skills.categories.product.title,string,Product Management,Produktmanagement,Gestion de Produit
+skills,skills.categories.product.items[0].name,string,Product strategy,Produktstrategie,Stratégie produit
+skills,skills.categories.product.items[0].level,number,75,75,75
+skills,skills.categories.product.items[1].name,string,Roadmap & prioritization,Roadmap & Priorisierung,Roadmap & priorisation
+skills,skills.categories.product.items[1].level,number,80,80,80
+skills,skills.categories.product.items[2].name,string,Requirements & discovery,Anforderungen & Discovery,Besoins & discovery
+skills,skills.categories.product.items[2].level,number,82,82,82
+skills,skills.categories.product.items[3].name,string,Stakeholder management,Stakeholder-Management,Gestion des parties prenantes
+skills,skills.categories.product.items[3].level,number,85,85,85
+skills,skills.categories.project.tabLabel,string,Project & Agile,Projekt & Agile,Projet & Agile
+skills,skills.categories.project.title,string,Project Management & Agile,Projektmanagement & Agile,Gestion de Projet & Agile
+skills,skills.categories.project.items[0].name,string,Agile / Scrum,Agile / Scrum,Agile / Scrum
+skills,skills.categories.project.items[0].level,number,82,82,82
+skills,skills.categories.project.items[1].name,string,Delivery coordination,Lieferkoordination,Coordination de livraison
+skills,skills.categories.project.items[1].level,number,82,82,82
+skills,skills.categories.project.items[2].name,string,Risk & dependency management,Risiko- & Abhängigkeitsmanagement,Gestion des risques & dépendances
+skills,skills.categories.project.items[2].level,number,72,72,72
+skills,skills.categories.project.items[3].name,string,Cross-functional collaboration,Teamübergreifende Zusammenarbeit,Collaboration transversale
+skills,skills.categories.project.items[3].level,number,88,88,88
+skills,skills.categories.test.tabLabel,string,Test Automation,Testautomatisierung,Automatisation Tests
+skills,skills.categories.test.title,string,Test Automation,Testautomatisierung,Automatisation des Tests
+skills,skills.categories.test.items[0].name,string,Selenium + Java,Selenium + Java,Selenium + Java
+skills,skills.categories.test.items[0].level,number,80,80,80
+skills,skills.categories.test.items[1].name,string,UFT + VBScript,UFT + VBScript,UFT + VBScript
+skills,skills.categories.test.items[1].level,number,95,95,95
+skills,skills.categories.test.items[2].name,string,Framework design,Framework-Design,Conception de framework
+skills,skills.categories.test.items[2].level,number,90,90,90
+skills,skills.categories.test.items[3].name,string,Test strategy,Teststrategie,Stratégie de test
+skills,skills.categories.test.items[3].level,number,90,90,90
+skills,skills.categories.test.items[4].name,string,Tosca,Tosca,Tosca
+skills,skills.categories.test.items[4].level,number,80,80,80
+skills,skills.categories.test.items[5].name,string,Cypress,Cypress,Cypress
+skills,skills.categories.test.items[5].level,number,65,65,65
+skills,skills.categories.rpa.tabLabel,string,RPA & Automation,RPA & Automatisierung,RPA & Automatisation
+skills,skills.categories.rpa.title,string,RPA & Intelligent Automation,RPA & Intelligente Automatisierung,RPA & Automatisation Intelligente
+skills,skills.categories.rpa.items[0].name,string,UiPath,UiPath,UiPath
+skills,skills.categories.rpa.items[0].level,number,90,90,90
+skills,skills.categories.rpa.items[1].name,string,Process analysis,Prozessanalyse,Analyse de processus
+skills,skills.categories.rpa.items[1].level,number,90,90,90
+skills,skills.categories.rpa.items[2].name,string,Power Platform,Power Platform,Power Platform
+skills,skills.categories.rpa.items[2].level,number,85,85,85
+skills,skills.categories.rpa.items[3].name,string,Automation opportunity assessment,Potenzialanalyse Automatisierung,Évaluation des opportunités d'automatisation
+skills,skills.categories.rpa.items[3].level,number,90,90,90
+skills,skills.categories.code.tabLabel,string,Programming,Programmierung,Programmation
+skills,skills.categories.code.title,string,Programming & Development,Programmierung & Entwicklung,Programmation & Développement
+skills,skills.categories.code.items[0].name,string,Java,Java,Java
+skills,skills.categories.code.items[0].level,number,75,75,75
+skills,skills.categories.code.items[1].name,string,VBScript,VBScript,VBScript
+skills,skills.categories.code.items[1].level,number,95,95,95
+skills,skills.categories.code.items[2].name,string,JavaScript,JavaScript,JavaScript
+skills,skills.categories.code.items[2].level,number,90,90,90
+skills,skills.categories.code.items[3].name,string,SQL,SQL,SQL
+skills,skills.categories.code.items[3].level,number,75,75,75
+skills,skills.categories.code.items[4].name,string,Python,Python,Python
+skills,skills.categories.code.items[4].level,number,80,80,80
+skills,skills.categories.digital.tabLabel,string,Digital Transformation,Digitale Transformation,Transformation Digitale
+skills,skills.categories.digital.title,string,Digital Transformation,Digitale Transformation,Transformation Digitale
+skills,skills.categories.digital.items[0].name,string,Process improvement,Prozessverbesserung,Amélioration de processus
+skills,skills.categories.digital.items[0].level,number,82,82,82
+skills,skills.categories.digital.items[1].name,string,Business analysis,Business Analyse,Analyse métier
+skills,skills.categories.digital.items[1].level,number,82,82,82
+skills,skills.categories.digital.items[2].name,string,AI-enabled solutions,KI-gestützte Lösungen,Solutions basées sur l'IA
+skills,skills.categories.digital.items[2].level,number,65,65,65
+skills,skills.categories.digital.items[3].name,string,Change & adoption,Change & Adoption,Conduite du changement
+skills,skills.categories.digital.items[3].level,number,72,72,72
+skills,skills.pageIntro,string,"Explore the capabilities I use to connect product thinking, engineering, automation, and transformation.","Entdecken Sie die Fähigkeiten, mit denen ich Produktdenken, Engineering, Automatisierung und Transformation verbinde.","Découvrez les compétences qui me permettent de relier réflexion produit, ingénierie, automatisation et transformation."
