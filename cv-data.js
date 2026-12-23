@@ -1,4 +1,4 @@
-// cv-data.js — Reads cv-data.csv and builds CV_DATA (EN), CV_DATA_DE (DE), and CV_DATA_FR (FR)
+// cv-data.js — Loads the portfolio's CSV data and exposes its language variants.
 
 const FALLBACK_CV_DATA = {
   "site": {
@@ -384,56 +384,71 @@ function castValue(raw, type) {
   return val;
 }
 
+async function loadCSVData(csvUrl) {
+  const res = await fetch(csvUrl, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status} loading ${csvUrl}`);
+
+  const text = (await res.text()).replace(/^\uFEFF/, "");
+  const [headers, ...dataRows] = parseCSV(text);
+  const colIndex = (name) => headers.indexOf(name);
+  const pathIdx = colIndex("path");
+  const typeIdx = colIndex("type");
+  const enIdx = colIndex("en");
+  const langCols = headers.slice(3).filter(Boolean);
+  const allLangs = Object.fromEntries(langCols.map((lang) => [lang, {}]));
+
+  for (const row of dataRows) {
+    const path = (row[pathIdx] || "").trim();
+    if (!path) continue;
+    const type = (row[typeIdx] || "string").trim();
+    const fallbackRaw = enIdx >= 0 ? row[enIdx] : "";
+
+    for (const lang of langCols) {
+      const idx = colIndex(lang);
+      const cellVal = idx >= 0 ? row[idx] : undefined;
+      const raw = cellVal !== undefined && cellVal !== "" ? cellVal : fallbackRaw;
+      setByPath(allLangs[lang], path, castValue(raw, type));
+    }
+  }
+
+  for (const lang of langCols) {
+    const categories = allLangs[lang]?.skills?.categories;
+    if (!categories) continue;
+    for (const category of Object.values(categories)) {
+      if (Array.isArray(category.items)) {
+        category.items = category.items.map((item) => [
+          item.name,
+          Number(item.level) || 0,
+          item.url || "",
+        ]);
+      }
+    }
+  }
+
+  return allLangs;
+}
+
 async function loadCVFromCSV(csvUrl = "cv-data.csv") {
   try {
-    const res = await fetch(csvUrl, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status} loading ${csvUrl}`);
-
-    const text = (await res.text()).replace(/^\uFEFF/, "");
-    const [headers, ...dataRows] = parseCSV(text);
-    const colIndex = (name) => headers.indexOf(name);
-
-    const pathIdx = colIndex("path");
-    const typeIdx = colIndex("type");
-    const enIdx = colIndex("en");
-    const langCols = headers.slice(3).filter(Boolean);
-
+    const [baseData, skillsData, projectsData] = await Promise.all([
+      loadCSVData(csvUrl),
+      loadCSVData("skills-data.csv"),
+      loadCSVData("projects-data.csv"),
+    ]);
     const allLangs = {};
-    for (const lang of langCols) {
-      allLangs[lang] = {};
+    for (const lang of ["en", "de", "fr"]) {
+      const fallback =
+        lang === "de" ? CV_DATA_DE : lang === "fr" ? CV_DATA_FR : CV_DATA;
+      allLangs[lang] = {
+        ...(baseData[lang] || {}),
+        skills: skillsData[lang]?.skills || fallback.skills,
+        projects: projectsData[lang]?.projects || fallback.projects,
+      };
     }
 
-    for (const r of dataRows) {
-      const path = (r[pathIdx] || "").trim();
-      if (!path) continue;
-      const type = (r[typeIdx] || "string").trim();
-      const fallbackRaw = enIdx >= 0 ? r[enIdx] : "";
-
-      for (const lang of langCols) {
-        const idx = colIndex(lang);
-        const cellVal = idx >= 0 ? r[idx] : undefined;
-        const raw = cellVal !== undefined && cellVal !== "" ? cellVal : fallbackRaw;
-        setByPath(allLangs[lang], path, castValue(raw, type));
-      }
-    }
-
-    // Rebuild skill items from { name, level } objects into [name, level] pairs
-    for (const lang of langCols) {
-      const categories = allLangs[lang]?.skills?.categories;
-      if (!categories) continue;
-      for (const catKey of Object.keys(categories)) {
-        if (Array.isArray(categories[catKey].items)) {
-          categories[catKey].items = categories[catKey].items.map((item) => [
-            item.name,
-            Number(item.level) || 0,
-          ]);
-        }
-      }
-    }
-
-    if (allLangs.en && Object.keys(allLangs.en).length) CV_DATA = allLangs.en;
-    if (allLangs.de && Object.keys(allLangs.de).length) CV_DATA_DE = allLangs.de;
-    if (allLangs.fr && Object.keys(allLangs.fr).length) CV_DATA_FR = allLangs.fr;
+    CV_DATA = allLangs.en;
+    CV_DATA_DE = allLangs.de;
+    CV_DATA_FR = allLangs.fr;
 
     window.CV_DATA = CV_DATA;
     window.CV_DATA_DE = CV_DATA_DE;
@@ -453,3 +468,200 @@ async function loadCVFromCSV(csvUrl = "cv-data.csv") {
 }
 
 window.loadCVFromCSV = loadCVFromCSV;
+window.loadCSVData = loadCSVData;
+
+function escapePageHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safePageHref(value) {
+  const href = String(value ?? "").trim();
+  if (!href) return "";
+  try {
+    const url = new URL(href, window.location.href);
+    return ["http:", "https:", "mailto:"].includes(url.protocol) ? href : "";
+  } catch {
+    return "";
+  }
+}
+
+function pageLink(label, href) {
+  const safeHref = safePageHref(href);
+  if (!safeHref) return "";
+  const resolvedHref = new URL(safeHref, window.location.href);
+  const external =
+    ["http:", "https:"].includes(resolvedHref.protocol) &&
+    resolvedHref.origin !== window.location.origin;
+  return `<a class="page-card-link" href="${escapePageHtml(safeHref)}"${
+    external ? ' target="_blank" rel="noopener noreferrer"' : ""
+  }>${escapePageHtml(label || "Learn more")}</a>`;
+}
+
+function renderNewsPage(data) {
+  const items = Array.isArray(data.items) ? data.items : [];
+  if (!items.length) {
+    return `<p class="page-empty">${escapePageHtml(data.emptyState || "No updates have been published yet.")}</p>`;
+  }
+  return `<div class="page-card-grid">${items
+    .map(
+      (item) => `
+      <article class="page-card news-card">
+        <div class="eyebrow">${escapePageHtml(item.category)}</div>
+        <h2>${escapePageHtml(item.headline)}</h2>
+        ${item.date ? `<p class="page-card-meta">${escapePageHtml(item.date)}</p>` : ""}
+        <p>${escapePageHtml(item.summary)}</p>
+        ${pageLink(item.linkLabel, item.linkUrl)}
+      </article>`
+    )
+    .join("")}</div>`;
+}
+
+function renderSkillsPage(data) {
+  const categories = data.categories || {};
+  const cards = Object.values(categories).map((category) => {
+    const items = Array.isArray(category.items) ? category.items : [];
+    return `
+      <section class="page-card skill-category">
+        <h2>${escapePageHtml(category.title || category.tabLabel)}</h2>
+        <div class="page-skill-list">${items
+          .map(([name, level, href]) => {
+            const value = Math.min(100, Math.max(0, Number(level) || 0));
+            const skillName = href
+              ? pageLink(name, href)
+              : escapePageHtml(name);
+            return `
+              <div class="page-skill">
+                <div class="skill-top"><strong>${skillName}</strong><span>${value}%</span></div>
+                <div class="bar" aria-hidden="true"><span style="width:${value}%"></span></div>
+              </div>`;
+          })
+          .join("")}</div>
+      </section>`;
+  });
+  return cards.length
+    ? `<div class="page-card-grid skills-page-grid">${cards.join("")}</div>`
+    : `<p class="page-empty">${escapePageHtml(data.emptyState || "Skills information is not available yet.")}</p>`;
+}
+
+function renderProjectsPage(data) {
+  const items = Array.isArray(data.items) ? data.items : [];
+  if (!items.length) {
+    return `<p class="page-empty">${escapePageHtml(data.emptyState || "Project details are not available yet.")}</p>`;
+  }
+  return `<div class="page-card-grid">${items
+    .map((item) => {
+      const imageUrl = safePageHref(item.imageUrl);
+      return `
+        <article class="page-card project-page-card">
+          ${
+            imageUrl
+              ? `<img class="page-card-image" src="${escapePageHtml(imageUrl)}" alt="${escapePageHtml(item.title)}">`
+              : ""
+          }
+          <div class="eyebrow">${escapePageHtml(item.category)}</div>
+          <h2>${escapePageHtml(item.title)}</h2>
+          <p>${escapePageHtml(item.summary)}</p>
+          <details>
+            <summary>${escapePageHtml(data.detailsLabel || "Project details")}</summary>
+            <p class="project-page-details">${escapePageHtml(item.details)}</p>
+          </details>
+          ${pageLink(item.linkLabel, item.linkUrl)}
+        </article>`;
+    })
+    .join("")}</div>`;
+}
+
+window.initializePortfolioPage = async function initializePortfolioPage() {
+  const page = document.body.dataset.page;
+  const pageDataNode = document.querySelector("#pageContent");
+  if (!["news", "skills", "projects"].includes(page) || !pageDataNode) return;
+
+  const setText = (selector, value) => {
+    const node = document.querySelector(selector);
+    if (node) node.textContent = value || "";
+  };
+  const languageData = await loadCVFromCSV();
+  let newsLanguages = null;
+  if (page === "news") {
+    try {
+      newsLanguages = await loadCSVData("news-data.csv");
+    } catch (error) {
+      console.error("Unable to load news-data.csv:", error);
+      pageDataNode.innerHTML =
+        '<p class="page-empty" role="status">News updates could not be loaded.</p>';
+      return;
+    }
+  }
+
+  const site = languageData.en?.site || FALLBACK_CV_DATA.site;
+  const brand = document.querySelector("#brandLogo");
+  if (brand) {
+    brand.innerHTML = `${escapePageHtml(site.brand)}<span>${escapePageHtml(site.brandAccent)}</span>`;
+  }
+  setText("#year", new Date().getFullYear());
+  setText("#copyrightName", site.copyrightName);
+  setText("#footerTagline", site.footerTagline);
+
+  const applyLanguage = (lang) => {
+    const cv = languageData[lang] || languageData.en;
+    const content = page === "news" ? newsLanguages?.[lang]?.news : cv?.[page];
+    if (!content) {
+      pageDataNode.innerHTML = '<p class="page-empty" role="status">Page content is unavailable.</p>';
+      return;
+    }
+    document.documentElement.lang = lang;
+    document.title = `${content.heading || "Portfolio"} | ${cv.site?.brand || site.brand}`;
+    if (brand) {
+      brand.innerHTML = `${escapePageHtml(cv.site?.brand || site.brand)}<span>${escapePageHtml(cv.site?.brandAccent || site.brandAccent)}</span>`;
+    }
+    setText("#copyrightName", cv.site?.copyrightName || site.copyrightName);
+    setText("#footerTagline", cv.site?.footerTagline || site.footerTagline);
+    document.querySelector("#metaDescription")?.setAttribute(
+      "content",
+      content.intro || content.pageIntro || site.metaDescription
+    );
+    setText("#pageEyebrow", content.eyebrow);
+    setText("#pageHeading", content.heading);
+    setText("#pageIntro", content.pageIntro || content.intro);
+    pageDataNode.innerHTML =
+      page === "news"
+        ? renderNewsPage(content)
+        : page === "skills"
+          ? renderSkillsPage(content)
+          : renderProjectsPage(content);
+
+    document.querySelectorAll(".lang-btn").forEach((button) => {
+      button.classList.toggle("active", button.dataset.lang === lang);
+    });
+    document.querySelectorAll("[data-page-link]").forEach((link) => {
+      if (link.dataset.pageLink === page) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  document.querySelectorAll(".lang-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      const lang = button.dataset.lang;
+      localStorage.setItem("cv_language", lang);
+      applyLanguage(lang);
+    });
+  });
+  const menuButton = document.querySelector("#menuBtn");
+  const navLinks = document.querySelector("#navlinks");
+  menuButton?.addEventListener("click", () => {
+    const expanded = navLinks?.classList.toggle("show") || false;
+    menuButton.setAttribute("aria-expanded", String(expanded));
+  });
+  navLinks?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("show");
+      menuButton?.setAttribute("aria-expanded", "false");
+    });
+  });
+  applyLanguage(localStorage.getItem("cv_language") || "en");
+};
