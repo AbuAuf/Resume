@@ -1,7 +1,7 @@
 // cv-data.js — Reads cv-data.csv and builds CV_DATA (EN), CV_DATA_DE (DE), and CV_DATA_FR (FR)
 
 
-let CV_DATA = structuredClone(FALLBACK_CV_DATA);
+let CV_DATA = {};
 
 
 function parseCSV(text) {
